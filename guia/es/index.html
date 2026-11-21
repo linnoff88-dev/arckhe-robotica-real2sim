@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robotica-real2sim — de la foto de la mesa al robot probado en simulación</title>
+<meta name="description" content="Réplica abierta del Real2Sim de la robótica de Gemini 4 Argon: la foto de la mesa se convierte en un gemelo MuJoCo, genera datos de entrenamiento etiquetados y prueba el plan antes del robot real. Con investigación y las preguntas que esto plantea.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/robotica-real2sim/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/robotica-real2sim/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/robotica-real2sim/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  body.light .hero .glow{opacity:.5}
+  body.light pre{background:#0e0e14;color:#d6d6e0}
+  body.light pre .c{color:#8a8a98}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+  a{color:var(--amb);text-decoration:none}
+  code,pre{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .mut{color:var(--mut)} .amb{color:var(--amb)}
+  .chip{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+  nav .brand .emoji{font-size:1.25rem}
+  nav .sep{color:var(--mut);opacity:.45}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
+  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .pro:hover{filter:brightness(1.15)}
+  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
+  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
+  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
+  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(250,204,21,.12)}
+  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .tgl:hover{border-color:var(--amb)}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  nav .links a.sec,nav .brand{white-space:nowrap}
+  nav .links{gap:13px;font-size:.86rem}
+  @media(max-width:1140px){nav .links a.sec{display:none}}
+  @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(250,204,21,.22),transparent 70%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
+  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+  .hero figure img{width:100%;display:block}
+  .resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}
+  .resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}
+  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{font-size:1.05rem;margin-bottom:.4em}
+  .card p{color:var(--mut);font-size:.92rem;margin:0}
+  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(250,204,21,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
+  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
+  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
+  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
+  .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
+  .step>div,.card{min-width:0}
+  p code,li code,td code{overflow-wrap:anywhere}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1.12rem;margin-bottom:.3em}
+  .step p{color:var(--mut);margin:.2em 0 .7em}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.ex{grid-template-columns:1fr}}
+  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .ex figure img{width:100%;display:block}
+  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .phase:last-child{border:none}
+  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
+  .phase .d strong{display:block;margin-bottom:.2em}
+  .phase .d span{color:var(--mut);font-size:.92rem}
+  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+</style>
+<style>
+  table.t{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  table.t th{font-family:Sora;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  table.t td strong{color:var(--amb)}
+  .tw{overflow-x:auto}
+  .ex video{width:100%;display:block;background:#000}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .q h3{font-size:1.02rem;margin-bottom:.45em}
+  .q p{color:var(--mut);font-size:.93rem;margin:.35em 0 0}
+  .big{font-family:Sora;font-weight:800;font-size:2.1rem;line-height:1.05;color:var(--amb);margin-bottom:.35em;letter-spacing:-.02em}
+  .aviso{border-left:3px solid var(--amb);background:var(--bg2);padding:14px 18px;border-radius:0 12px 12px 0;margin:0 0 26px;color:var(--txt)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="emoji">🦾</span> robotica-real2sim</a>
+  <span class="sep">|</span>
+  <span class="clubpro">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <div class="links">
+    <a class="sec" href="#oque">Qué es</a>
+    <a class="sec" href="#argon">Argon</a>
+    <a class="sec" href="#guia">Guía de uso</a>
+    <a class="sec" href="#exemplos">Resultados</a>
+    <a class="sec" href="#erro-medida">Error de medida</a>
+    <a class="sec" href="#real">Brazo real</a>
+    <a class="sec" href="#humanoides">Humanoides</a>
+    <a class="sec" href="#perguntas">Preguntas</a>
+    <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
+    <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+    <a class="btn" href="https://github.com/inematds/robotica-real2sim" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="chip">Robótica con IA · Real2Sim</span>
+      <h1>De la foto de la mesa al <span class="amb">robot</span> que ya entrenó antes de moverse</h1>
+      <p class="lead">Una foto se convierte en un gemelo de simulación, el gemelo genera datos de entrenamiento etiquetados y el plan solo pasa al robot real después de superar la física.</p>
+      <div class="cta">
+        <a class="btn" href="#guia">Empezar la guía</a>
+        <a class="btn ghost" href="https://github.com/inematds/robotica-real2sim" target="_blank" rel="noopener">Ver en GitHub</a>
+      </div>
+    </div>
+    <figure><img src="../assets/banner-es.jpg" alt="De la foto al robot: brazo robótico sobre la mesa y el gemelo de simulación al lado"></figure>
+  </div>
+</header>
+
+<section id="resumo" class="resumo"><div class="wrap">
+  <span class="chip">En resumen</span>
+  <p>robotica-real2sim es un proyecto abierto que reproduce en tu computadora la idea que Google mostró en la parte de robótica de Gemini 4 Argon: tomar una foto de una mesa y convertirla en una simulación física donde un brazo robótico entrena. Sirve para quien quiere entender y probar robótica con IA sin tener un robot. Arma el "gemelo" de la mesa, genera decenas de intentos etiquetados para entrenar y prueba cada plan en la simulación antes de enviarlo a un robot real. Necesita Python, MuJoCo (simulador gratuito) y, para leer la foto, Codex.</p>
+</div></section>
+
+<section id="oque"><div class="wrap">
+  <span class="chip">Qué es</span>
+  <h2>Tres piezas que cambian cómo se entrena un robot</h2>
+  <p class="sub">El cuello de botella de la robótica siempre fueron los datos: personas con lentes de VR guiando el brazo durante horas. Aquí el dato sale de la simulación, y la simulación sale de una foto.</p>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Seis etapas: foto de la mesa, gemelo MuJoCo, lazo cerrado, 100 episodios, prueba en la física, preguntas abiertas" loading="lazy" style="width:100%;display:block"></figure>
+  <div class="grid g3">
+    <div class="card"><h3>📷 Foto → gemelo</h3><p>Un modelo de visión lee la foto, mide los objetos usando una hoja A4 como regla y arma la escena en MuJoCo con el brazo Franka Panda.</p></div>
+    <div class="card"><h3>🔁 Datos que se etiquetan solos</h3><p>Un generador de movimiento en lazo cerrado toma y suelta cada objeto con variaciones; cada intento sale con anotación en 4 niveles y sello de calidad.</p></div>
+    <div class="card"><h3>✅ Prueba antes de lo real</h3><p>El plan escrito por la IA se ejecuta 20 veces en la física. Por debajo de 90% de acierto, se reprueba y no llega al robot.</p></div>
+  </div>
+</div></section>
+
+<section id="fluxo"><div class="wrap">
+  <span class="chip">Cómo funciona</span>
+  <h2>Del píxel al movimiento, en cinco etapas</h2>
+  <p class="sub">Cada etapa es un comando de <code>r2s.py</code> y graba un archivo que puedes abrir y verificar.</p>
+  <div class="flow">
+    <span>Foto de la mesa</span><span class="arr">→</span>
+    <span>cena.json (metros)</span><span class="arr">→</span>
+    <span>Gemelo MuJoCo</span><span class="arr">→</span>
+    <span>Generador en lazo cerrado</span><span class="arr">→</span>
+    <span>Episodios etiquetados</span><span class="arr">→</span>
+    <span>Plan de la IA</span><span class="arr">→</span>
+    <span>Prueba en la física</span>
+  </div>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card"><h3>Lazo cerrado</h3><p>Cada 20 ms el generador lee dónde está el objeto y recalcula el objetivo. Si el objeto se mueve, el brazo corrige. Es lo que Google llama <em>closed-loop IK trajectory generator</em>.</p></div>
+    <div class="card"><h3>Anotación retrospectiva</h3><p>Objetivo → subtareas (tomar, llevar, soltar) → primitivas con inicio y fin → eventos (contacto de los dos dedos, objeto levantado, éxito).</p></div>
+    <div class="card"><h3>Variación de dominio</h3><p>Cada episodio sortea posición (±4 cm), giro, masa (±30%). Un modelo entrenado así aprende a lidiar con un mundo que no es igual a la foto.</p></div>
+  </div>
+</div></section>
+
+<section id="argon"><div class="wrap">
+  <span class="chip">Lo que mostró Google</span>
+  <h2>Gemini 4 Argon en la robótica, en números</h2>
+  <p class="sub">Publicado el 13/10/2026. El post es una colección de ejemplos con video; fuentes completas en <a href="https://github.com/inematds/robotica-real2sim/blob/main/docs/PESQUISA.md">docs/PESQUISA.md</a> (en portugués).</p>
+  <div class="aviso">Este repositorio <strong>no</strong> usa Argon. Replica el flujo con herramientas abiertas. Argon está en AI Studio (suscripción Ultra), en la Gemini API de pago (<code>gemini-4-argon</code>, US$ 2 / US$ 10 por millón de tokens en el precio de lanzamiento) y en Antigravity.</div>
+  <div class="tw"><table class="t">
+    <tr><th>Ejemplo</th><th>Qué ocurre</th><th>Número</th></tr>
+    <tr><td>Una foto → mejor VLA</td><td>La foto de una mesa de trabajo con 2 brazos Franka FR3 se convierte en gemelo MuJoCo, 77 tareas, generador IK en lazo cerrado, 4.500+ episodios para ajustar un VLA</td><td><strong>56% → 75%</strong> de éxito en el robot real; 35 s → 24 s</td></tr>
+    <tr><td>ERQA</td><td>Benchmark de razonamiento corporizado</td><td><strong>87%</strong>, por encima de los otros modelos de frontera</td></tr>
+    <tr><td>Spot</td><td>Crea el gemelo de un bote de basura con pedal, entrena el equilibrio en 3 patas en MuJoCo y solo entonces pisa el pedal real</td><td>sin tasa publicada</td></tr>
+    <tr><td>SO-101</td><td>Un brazo barato mejora su propia tarea mirando registros y video, bajo las reglas de un <code>AGENTS.md</code></td><td><strong>58,9 s → 22,9 s → 17,4 s</strong></td></tr>
+    <tr><td>ALOHA 2</td><td>Origami de 136 s anotado en 4 niveles con control de calidad</td><td>1 objetivo, 6 subtareas, 17 primitivas</td></tr>
+    <tr><td>DroneBench (Andon Labs)</td><td>Los modelos escriben el código para que un dron de US$ 129 encuentre y siga a una persona</td><td>el mejor modelo al 84% del camino; nadie completa las 5 tareas</td></tr>
+  </table></div>
+</div></section>
+
+<section id="pre"><div class="wrap">
+  <span class="chip">Requisitos previos</span>
+  <h2>Qué necesitas</h2>
+  <p class="sub">Funciona en Linux, macOS y WSL. Probado en un ARM de 20 núcleos con GPU (renderizado por EGL).</p>
+  <div class="grid g3">
+    <div class="card"><h3>Python 3.10+ y git</h3><p>El instalador crea el entorno y descarga el Panda de MuJoCo Menagerie.</p><pre><span class="c"># verificar</span>
+<span class="k">python3</span> --version && <span class="k">git</span> --version</pre></div>
+    <div class="card"><h3>Renderizado sin pantalla</h3><p>En servidor o WSL, MuJoCo dibuja por la GPU. Sin GPU, usa osmesa.</p><pre><span class="c"># valor por defecto del proyecto</span>
+<span class="k">export</span> MUJOCO_GL=egl</pre></div>
+    <div class="card"><h3>Codex CLI (opcional)</h3><p>Solo para leer la foto y escribir el plan. Sin él, escribe la escena a mano.</p><pre><span class="c"># una sola vez</span>
+<span class="k">codex</span> login</pre></div>
+  </div>
+</div></section>
+
+<section id="guia"><div class="wrap">
+  <span class="chip">Guía de uso · paso a paso</span>
+  <h2>De cero al plan aprobado</h2>
+  <p class="sub">Comandos reales. Cada uno imprime lo que hizo y graba el resultado.</p>
+
+  <div class="step"><div class="b">1</div><div>
+    <h3>Instalar</h3>
+    <p>Crea el <code>.venv</code>, instala MuJoCo, descarga el Franka Panda y ejecuta las 8 pruebas (~11 s).</p>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/robotica-real2sim</span> && <span class="k">cd</span> robotica-real2sim
+<span class="k">./instalar.sh</span>   <span class="c"># termina en "TUDO OK"</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">2</div><div>
+    <h3>Foto → escena</h3>
+    <p>Fotografía la mesa desde arriba, con una hoja A4 visible como regla. El modelo devuelve cada objeto con tipo, tamaño y posición; el script lo convierte al marco de referencia del brazo y avisa si tuvo que acercar algo al alcance.</p>
+<pre><span class="k">./r2s.py foto</span> minha-mesa.jpg cena.json --pedido <span class="s">"pôr o cubo vermelho na bandeja"</span>
+<span class="c"># cena: 4 objetos -> cena.json</span>
+<span class="k">./r2s.py ver</span> cena.json gemeo.png --camera cima   <span class="c"># compara con la foto</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">3</div><div>
+    <h3>Ver el brazo trabajando</h3>
+    <p>Filma un episodio con tres cámaras (general, cenital y en la muñeca) y la fase escrita en la pantalla.</p>
+<pre><span class="k">./r2s.py filmar</span> cena.json episodio.mp4 --cameras geral,cima,pulso
+<span class="c"># sucesso: objeto dentro do destino (269 quadros)</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">4</div><div>
+    <h3>Generar datos de entrenamiento</h3>
+    <p>N episodios con variación. <code>--imagens</code> graba también las cámaras cenital y de la muñeca (128×128, 10 Hz). Un episodio que falló queda con <code>peso_no_treino: 0</code>.</p>
+<pre><span class="k">./r2s.py episodios</span> cena.json dados/ -n 50 --imagens
+<span class="c"># 50/50 episódios com sucesso (100%) em 12.4 s</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">5</div><div>
+    <h3>Pedir un plan en portugués</h3>
+    <p>Codex lee la escena y devuelve pasos tomar → destino. El script rechaza un plan que mencione un objeto inexistente o un destino que no es un recipiente.</p>
+<pre><span class="k">./r2s.py planejar</span> cena.json <span class="s">"arrume a mesa: tudo que é redondo vai para a bandeja"</span> plano.json
+<span class="c">#   pegar lata_azul -> bandeja_cinza</span>
+<span class="c">#   pegar bola_tenis -> bandeja_cinza</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">6</div><div>
+    <h3>Probar antes de enviar al robot</h3>
+    <p>El plan se ejecuta 20 veces con variación. Sin lugares asignados, la pelota cae encima de la lata. Con un lugar por objeto (por defecto), pasa.</p>
+<pre><span class="k">./r2s.py provar</span> cena.json plano.json --sem-vagas
+<span class="c"># plano completo em 4/20 (20%) -> REPROVADO: não mande ao robô</span>
+<span class="k">./r2s.py provar</span> cena.json plano.json
+<span class="c"># plano completo em 19/20 (95%) -> APROVADO para o robô real</span></pre>
+  </div></div>
+</div></section>
+
+<section id="exemplos"><div class="wrap">
+  <span class="chip">Resultados medidos</span>
+  <h2>Lo que se ejecutó de verdad (14/10/2026)</h2>
+  <p class="sub">Archivos en <a href="https://github.com/inematds/robotica-real2sim/tree/main/resultados">resultados/</a> (en portugués). La foto de ejemplo fue generada por IA.</p>
+  <div class="ex">
+    <figure><img src="../assets/foto-mesa.jpg" alt="Foto de una mesa con cubo rojo, lata azul, pelota de tenis, bandeja y hoja A4" loading="lazy"><figcaption>La foto: cubo a la izquierda, lata, pelota, bandeja a la derecha y una hoja A4 de regla.</figcaption></figure>
+    <figure><img src="../assets/gemeo-geral.jpg" alt="Gemelo de simulación con el brazo Panda y los mismos objetos" loading="lazy"><figcaption>El gemelo armado en ~9 s por Codex: mismas posiciones, tamaños estimados en centímetros.</figcaption></figure>
+    <figure><video src="../assets/clip-pegar-cubo-3cam.mp4" controls muted loop playsinline preload="metadata" poster="../assets/tres-cameras.jpg"></video><figcaption>Un episodio con tres cámaras: general, cenital y en la muñeca (lo que vería un VLA).</figcaption></figure>
+    <figure><video src="../assets/clip-plano-com-vagas.mp4" controls muted loop playsinline preload="metadata" poster="../assets/fim-plano-com-vagas.jpg"></video><figcaption>El plan aprobado: lata y pelota en la bandeja, cada una en su lugar.</figcaption></figure>
+  </div>
+  <div class="tw" style="margin-top:26px"><table class="t">
+    <tr><th>Medida</th><th>Resultado</th></tr>
+    <tr><td>Episodios en la escena de la foto (cubo → bandeja, con variación)</td><td><strong>50/50</strong> en 12,4 s</td></tr>
+    <tr><td>Episodios en la escena de prueba</td><td><strong>50/50</strong> en 10,3 s</td></tr>
+    <tr><td>Cada objeto solo (cubo, lata, pelota × 2 escenas, 20 variaciones)</td><td><strong>20/20</strong> en todos</td></tr>
+    <tr><td>Plan "todo lo redondo va a la bandeja", sin lugares asignados</td><td><strong>4/20 (20%)</strong> → reprobado</td></tr>
+    <tr><td>El mismo plan con un lugar por objeto</td><td><strong>19/20 (95%)</strong> → aprobado</td></tr>
+  </table></div>
+  <p class="sub" style="margin-top:22px">Hasta que la lata funcionó, la simulación se equivocó de tres maneras: un agarre demasiado alto metía la lata en la palma, el contacto cilindro × dedo empujaba en la dirección equivocada y la pinza del modelo apretaba solo ~3 N (la real hace 70 N). Cada error habría dado un número falso. Por eso el gemelo necesita ser verificado.</p>
+</div></section>
+
+<section id="modelos"><div class="wrap">
+  <span class="chip">Prueba de modelos</span>
+  <h2>Misma foto, cuatro modelos</h2>
+  <p class="sub">Codex, Claude, Gemini Robotics-ER 2 y Gemini 4 Argon armaron la escena con la misma foto y escribieron el plan para el mismo pedido. La física decidió. Datos completos en <a href="https://github.com/inematds/robotica-real2sim/blob/main/docs/CODEX-VS-CLAUDE.md">docs/CODEX-VS-CLAUDE.md</a> (en portugués).</p>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"><img src="../assets/tabela-motores-es.jpg" alt="Tabla: distancia medida, tiempo, tokens, costo y prueba de cada modelo" loading="lazy" style="width:100%;display:block"></figure>
+  <div class="tw"><table class="t">
+    <tr><th>Modelo</th><th>Acceso</th><th>Foto → escena: entrada / salida</th><th>Plan: entrada / salida</th><th>Costo</th><th>Cubo–bandeja</th><th>Prueba sin / con espacios</th></tr>
+    <tr><td><strong>Codex</strong><br><small class='mut'>gpt-6-luna</small></td><td>codex exec</td><td>26.760 / 279</td><td>24.741 / 100</td><td>suscripción</td><td>78 cm</td><td>4/20 / <strong>19/20</strong></td></tr><tr><td><strong>Claude</strong><br><small class='mut'>claude-opus-5-5</small></td><td>claude -p</td><td>174.040 / 3.928<br><small class='mut'>111.596 caché</small></td><td>116.476 / 662<br><small class='mut'>20.936 caché</small></td><td>suscripción</td><td>48 cm</td><td>16/20 / <strong>16/20</strong></td></tr><tr><td><strong>Gemini Robotics-ER 2</strong><br><small class='mut'>gemini-robotics-er-2-preview</small></td><td>Gemini API</td><td>1.600 / 433<br><small class='mut'>+1.538 razonamiento</small></td><td>377 / 70<br><small class='mut'>+1.145 razonamiento</small></td><td>US$ 0 · gratis</td><td>45 cm</td><td>0/20 / <strong>16/20</strong></td></tr><tr><td><strong>Gemini 4 Argon</strong><br><small class='mut'>google/gemini-4-argon</small></td><td>OpenRouter</td><td>1.614 / 542</td><td>389 / 72</td><td>US$ 0,0101</td><td>41 cm</td><td>7/20 / <strong>20/20</strong></td></tr>
+  </table></div>
+  <ul style="margin-top:22px;color:var(--mut)"><li><strong>Una escena generosa engaña:</strong> la bandeja de Codex salió 50% más grande y profunda que la real. Pero el orden también pesa: mira la prueba cruzada abajo.</li><li><strong>Argon:</strong> escena fiel, plan aprobado (20/20), 7 s y US$ 0,0101 vía OpenRouter. Una sola corrida: puede ser variación.</li><li><strong>Robotics-ER 2</strong> (el modelo de robótica de Google) midió tan bien como Claude, en la mitad del tiempo y gratis.</li><li>Por la Gemini API directa Argon no corrió: la clave estaba en la capa gratuita, con cuota cero para él.</li><li>Los tokens de Codex y Claude incluyen las instrucciones del propio CLI; con suscripción no hay cobro por llamada.</li></ul>
+</div></section>
+
+<section id="erro-medida"><div class="wrap">
+  <span class="chip">Error de medida</span>
+  <h2>Misma foto, ocho pruebas cruzadas</h2>
+  <p class="sub">La prueba sorteaba posición, giro y masa, nunca el tamaño. Si la visión se equivoca en la medida, la simulación aprueba el error. Ahora <code>--var-tamanho 0.15</code> y <code>--pior-caso</code> corren la física con la bandeja hasta 15% más chica y menos profunda, y cada orden de plan corrió en la escena de cada modelo. Informe completo (en portugués) en <a href="https://github.com/inematds/robotica-real2sim/blob/main/docs/ERRO-DE-MEDIDA.md">docs/ERRO-DE-MEDIDA.md</a>.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Escena (bandeja)</th><th>Plan</th><th>Medida</th><th>Tamaño ±15%</th><th>Peor caso</th></tr>
+    <tr><td>Codex (27×22×6)</td><td>lata→bola</td><td>19/20</td><td>20/20</td><td>19/20</td></tr>
+    <tr><td>Codex (27×22×6)</td><td>bola→lata</td><td>20/20</td><td>5/20</td><td>16/20</td></tr>
+    <tr><td>Claude (18×22×4)</td><td>lata→bola</td><td><strong>20/20</strong></td><td>17/20</td><td>1/20</td></tr>
+    <tr><td>Claude (18×22×4)</td><td>bola→lata</td><td>16/20</td><td>2/20</td><td>8/20</td></tr>
+    <tr><td>Robotics-ER 2 (18×18×4)</td><td>lata→bola</td><td>16/20</td><td>12/20</td><td>1/20</td></tr>
+    <tr><td>Robotics-ER 2 (18×18×4)</td><td>bola→lata</td><td><strong>20/20</strong></td><td><strong>20/20</strong></td><td><strong>20/20</strong></td></tr>
+    <tr><td>Argon (15×15×4)</td><td>lata→bola</td><td>2/20</td><td>1/20</td><td>0/20</td></tr>
+    <tr><td>Argon (15×15×4)</td><td>bola→lata</td><td>20/20</td><td>17/20</td><td>0/20</td></tr>
+  </table></div>
+  <ul style="margin-top:22px;color:var(--mut)"><li><strong>El orden pesa tanto como el tamaño:</strong> el plan de Codex pasa 20/20 en la escena fiel de Claude, pero cae a 2/20 en la bandeja más chica plausible (15×15).</li><li><strong>Un 15% de margen no cubre un error del 50%:</strong> en su propia escena, el plan de Codex pasa incluso en el peor caso. Contra un error grande, solo sirven la prueba cruzada o la cinta métrica.</li><li><strong>Solo 2 de los 8 pares pasan los tres modos</strong> (uno en la escena inflada de Codex). Dos cosas en una bandeja de 15–18 cm, una de ellas una lata de 12 cm de pie, dejan la tarea al límite. Regla nueva: solo va al robot lo que pasa el peor caso y la bandeja más chica plausible.</li><li>20 intentos, una semilla: los números oscilan (20 → 5 → 16). Próximo paso: foto real con medidas de cinta métrica, cuando lleguen los brazos.</li></ul>
+  <h3 style="margin-top:34px">¿El esfuerzo de razonamiento cambia la medida?</h3>
+  <p class="sub">Mismo modelo (<code>gpt-6-luna</code>), misma foto, 3 corridas en cada esfuerzo (<code>--esforco medium|high</code>). Las otras IAs midieron bandeja de 15–18 cm y cubo–bandeja de 41–48 cm.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Corrida</th><th>Tiempo</th><th>Cubo</th><th>Bandeja (cm)</th><th>Cubo–bandeja</th><th>Mejor plan: medida / ±15% / peor</th></tr>
+    <tr><td>medio 1</td><td>8 s</td><td>10 cm</td><td>27×27×7</td><td>78 cm</td><td>5 / 5 / 4</td></tr>
+    <tr><td>medio 2</td><td>15 s</td><td>10 cm</td><td>30×25×6</td><td>75 cm</td><td>20 / 20 / 18</td></tr>
+    <tr><td>medio 3</td><td>9 s</td><td>8 cm</td><td>28×23×5</td><td>83 cm</td><td>1 / 1 / 1</td></tr>
+    <tr><td>alto 1</td><td>27 s</td><td>6 cm</td><td>20×16×5</td><td>27 cm</td><td>16 / 15 / 0</td></tr>
+    <tr><td>alto 2</td><td>17 s</td><td>–</td><td>27×24×7</td><td>–</td><td>20 / 17 / 12</td></tr>
+    <tr><td>alto 3</td><td>26 s</td><td>6 cm</td><td>20×18×5</td><td>29 cm</td><td>18 / 10 / 0</td></tr>
+  </table></div>
+  <ul style="margin-top:22px;color:var(--mut)"><li><strong>Medio infla todo 1,6×, siempre:</strong> cubo de 10 cm (más grande que la pinza) y bandeja cerca del límite del brazo. Los 78 cm de Codex no fueron mala suerte.</li><li><strong>Alto acierta el tamaño y aprieta la distancia</strong> (~28 cm); en 1 de 3 corridas olvidó el cubo. Tarda 2× más.</li><li><strong>El plan no cambia:</strong> lata→pelota en las 4 corridas. Más esfuerzo cambia el tipo de error, no lo elimina.</li></ul>
+  <h3 style="margin-top:34px">Cuatro modelos en esfuerzo alto</h3>
+  <p class="sub">Misma foto, <code>--esforco high</code>, 3 corridas por modelo. La regla A4 da cubo–bandeja de 45–55 cm.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Modelo</th><th>Tiempo</th><th>Cubo (cm)</th><th>Bandeja (cm)</th><th>Cubo–bandeja (cm)</th><th>lata→pelota en su propia escena</th><th>Mejor peor caso</th></tr>
+    <tr><td>gpt-6-luna</td><td>17–27 s</td><td>6</td><td>20–27</td><td><strong>27–29</strong></td><td>5, 20, 3</td><td>1, 12, 0</td></tr>
+    <tr><td>gpt-6-astra</td><td>35–48 s</td><td>6,5–7,5</td><td><strong>16–17</strong></td><td>45–46</td><td>7, 20, 20</td><td>0, 7, 8</td></tr>
+    <tr><td>gpt-6.1-sol</td><td>46–48 s</td><td>7–7,5</td><td>16–18</td><td>45–47</td><td>20, 0, 20</td><td>0, 6, 2</td></tr>
+    <tr><td>claude-fable-5-1</td><td>107–164 s</td><td>5–7</td><td>12–18</td><td><strong>47</strong></td><td><strong>20, 20, 20</strong></td><td>13, 1, 2</td></tr>
+  </table></div>
+  <ul style="margin-top:22px;color:var(--mut)"><li><strong>Astra, Sol y Fable acertaron la escala en las 9 corridas</strong>, y luna falló en las 6. Cambiar de modelo pesó más que cambiar de esfuerzo.</li><li><strong>Astra:</strong> la medida más estable (bandeja de 16–17 cm en las 3). <strong>Fable:</strong> lata→pelota 20/20 en las 3 escenas, pero tarda 2–3 min y la bandeja varió de 12 a 18 cm. <strong>Sol:</strong> agranda la lata (hasta 16,5 cm).</li><li><strong>Todos planearon lata→pelota y ninguno pasa el peor caso</strong> (el mejor: 13/20). Con una lata alta en una bandeja baja, falta física (acostar la lata), no modelo.</li></ul>
+  <h3 style="margin-top:34px">Corrección física: acostar la lata</h3>
+  <p class="sub">Con <code>--deitar</code>, la lata más alta que el doble del borde gira 60° sobre la bandeja y baja acostada; los espacios ahora respetan el ancho de cada objeto. Girar 90° no funcionó: la muñeca queda demasiado baja y el brazo no alcanza.</p>
+  <figure style="margin:0 0 22px;max-width:640px"><video src="../assets/clip-lata-deitada.mp4" controls muted loop playsinline preload="metadata" poster="../assets/fim-lata-deitada.jpg" style="width:100%;border-radius:12px"></video><figcaption class="mut">Lata acostada y pelota lado a lado en la bandeja de 18×22 cm.</figcaption></figure>
+  <div class="tw"><table class="t">
+    <tr><th>Escena (bandeja)</th><th>Plan</th><th>De pie: medida / ±15% / peor</th><th>Acostada 60°</th></tr>
+    <tr><td>Claude (18×22×4)</td><td>lata→bola</td><td>20 / 17 / 1</td><td><strong>20 / 20 / 19</strong></td></tr>
+    <tr><td>Claude (18×22×4)</td><td>bola→lata</td><td>16 / 2 / 8</td><td><strong>20 / 19 / 19</strong></td></tr>
+    <tr><td>Robotics-ER 2 (18×18×4)</td><td>lata→bola</td><td>16 / 12 / 1</td><td>20 / 18 / 0</td></tr>
+    <tr><td>Robotics-ER 2 (18×18×4)</td><td>bola→lata</td><td><strong>20 / 20 / 20</strong></td><td>17 / 15 / 10</td></tr>
+    <tr><td>Argon (15×15×4)</td><td>lata→bola</td><td>2 / 1 / 0</td><td>5 / 3 / 0</td></tr>
+    <tr><td>Argon (15×15×4)</td><td>bola→lata</td><td>20 / 17 / 0</td><td>18 / 16 / 1</td></tr>
+  </table></div>
+  <ul style="margin-top:22px;color:var(--mut)"><li><strong>En la bandeja de 18×22, acostarla lo resuelve:</strong> los dos órdenes aprueban, incluso en el peor caso.</li><li><strong>No es una bala de plata:</strong> en la de 18×18, pelota→lata empeoró; en la de 15×15, la lata de 12 cm casi no cabe acostada.</li><li><strong>Quien elige entre de pie y acostada es la prueba en simulación</strong>, escena por escena. Pares aprobados en los tres modos: de 2 a 3 de 8.</li></ul>
+  <h3 style="margin-top:34px">Aprendizaje práctico</h3>
+  <ol style="color:var(--mut)"><li><strong>Una corrida de visión no basta.</strong> Corre la foto 3 veces o en 2 modelos; si discrepan mucho, la escena no aprueba nada.</li><li><strong>Lee los avisos de <code>r2s.py foto</code>.</strong> "Más ancho que la pinza" y "posiciones reducidas" aparecieron en las 3 escenas infladas.</li><li><strong>Prueba en el peor caso</strong> (<code>--pior-caso</code>) y en la escena más chica plausible, no en la medida.</li><li><strong>Elige bien el modelo de visión, y después el esfuerzo.</strong> Astra, Sol y Fable acertaron la escala; luna no. En el plan usa el predeterminado (<code>medium</code>): el alto solo cuesta tiempo.</li><li><strong>Prueba los dos órdenes de pasos:</strong> lata→pelota y pelota→lata cambian de ganador según la bandeja.</li><li><strong>Prueba las estrategias, no solo el orden:</strong> de pie o acostada, cada bandeja tiene su ganadora.</li><li><strong>La medida real gana a todo:</strong> una cinta métrica o dos fotos valen más que cambiar de modelo o de esfuerzo.</li></ol>
+</div></section>
+
+<section id="real"><div class="wrap">
+  <span class="chip">Próximo paso</span>
+  <h2>Del gemelo al brazo real: SO-101</h2>
+  <p class="sub">El brazo elegido es el kit Hiwonder SO-ARM101 (LeRobot): brazo líder y seguidor, 2 cámaras, <strong>200 g de carga y 40 cm de alcance</strong>. El Panda de la simulación alcanza el doble y carga 15 veces más, así que el primer paso es cambiar el gemelo. Ese trabajo sigue en un proyecto propio, <a href="https://github.com/inematds/robotica-so101">robotica-so101</a>, para no tocar este. Plan completo (en portugués) en <a href="https://github.com/inematds/robotica-real2sim/blob/main/docs/PLANO-SO101.md">docs/PLANO-SO101.md</a>.</p>
+  <div style="margin-top:22px"><div class="phase"><div class="tag">Fase 0</div><div class="d"><strong>Gemelo del SO-101</strong><span>modelo oficial de MuJoCo en lugar del Panda; objetos de hasta 150 g</span></div></div><div class="phase"><div class="tag">Fase 1</div><div class="d"><strong>Mesa medida con cinta</strong><span>error real de cada modelo de visión; sin encender motores</span></div></div><div class="phase"><div class="tag">Fase 2</div><div class="d"><strong>Encender y calibrar</strong><span>líder en 5 V, seguidor en 12 V (cambiarlas quema los servos); confirmar el driver de los servos HX</span></div></div><div class="phase"><div class="tag">Fase 3</div><div class="d"><strong>Gemelo × brazo</strong><span>mismas 10 posturas; error de la punta menor a 1 cm</span></div></div><div class="phase"><div class="tag">Fase 4</div><div class="d"><strong>La cámara da la posición</strong><span>marcadores ArUco en lugar de la posición perfecta del simulador</span></div></div><div class="phase"><div class="tag">Fase 5</div><div class="d"><strong>Primera prueba física</strong><span>solo va al brazo lo que pasa el peor caso; 20 intentos reales</span></div></div><div class="phase"><div class="tag">Fase 6</div><div class="d"><strong>Entrenamiento con LeRobot</strong><span>50 episodios reales + 50 simulados; ¿el gemelo ayuda?</span></div></div></div>
+  <h3 style="margin-top:34px">Más allá de la pelota</h3>
+  <ul style="color:var(--mut)"><li><strong>Estudio de viabilidad por foto:</strong> probar la tarea de una empresa antes de comprar un brazo industrial.</li><li><strong>Clasificación por color o tipo:</strong> tornillos, semillas, piezas livianas en recipientes.</li><li><strong>Armar kits pequeños:</strong> 3–5 ítems livianos en una cajita.</li><li><strong>Mostrar la pieza a la cámara:</strong> inspección y fotos de catálogo.</li><li><strong>Probar una app o un aparato:</strong> apretar botones y tocar pantallas mil veces.</li><li><strong>Clase de robótica con IA:</strong> el ciclo completo en una mesa.</li></ul>
+  <p class="sub">Kit de enseñanza y prototipo: no sirve para objetos de más de ~150 g, precisión menor a 1–2 mm ni uso continuo en fábrica.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap">
+  <span class="chip">Las preguntas que esto plantea</span>
+  <h2>Ocho cuestiones, ampliadas</h2>
+  <p class="sub">Versión completa, con fuentes y lo que medimos, en <a href="https://github.com/inematds/robotica-real2sim/blob/main/docs/QUESTOES.md">docs/QUESTOES.md</a> (en portugués).</p>
+  <div class="grid g2">
+    <div class="q"><h3>1. ¿Dónde se detiene el ciclo que se mejora a sí mismo?</h3><p>Jack Clark (Anthropic) veía un 60% de probabilidad de automejora recursiva hasta 2028; un agregador dice que la adelantó a 2027, sin fuente original. Lo que muestra Google es mejora de la <em>tarea</em>, no de los pesos. La pregunta útil: ¿quién aprueba la siguiente vuelta?</p></div>
+    <div class="q"><h3>2. ¿Vigilancia al alcance de cualquiera?</h3><p>Un dron de US$ 129 y código escrito por IA ya siguen a una persona mejor que el código humano de referencia. La propia Andon Labs dice que el público debe decidir los límites.</p></div>
+    <div class="q"><h3>3. ¿Se puede engañar a un robot con LLM?</h3><p>Se puede: RoboPAIR hizo jailbreak a tres robots, con éxito "frecuentemente 100%". La defensa debe estar fuera del modelo: límite de fuerza, zona prohibida, parada física y prueba en la simulación.</p></div>
+    <div class="q"><h3>4. ¿La simulación miente?</h3><p>Google muestra un único número real (56% → 75%). Aquí, tres errores de física habrían dado resultados falsos. Pregunta siempre qué número del robot real respalda el resultado.</p></div>
+    <div class="q"><h3>5. ¿Quién se queda con los datos?</h3><p>Si el dato se abarata (50 episodios en 9 s), el poder pasa a quien tiene el modelo que genera el dato y el hardware que lo valida. El contrapeso es abierto: MuJoCo, LeRobot, SO-101, OpenVLA.</p></div>
+    <div class="q"><h3>6. ¿Y quien opera robots?</h3><p>El primer trabajo afectado es el del teleoperador que genera datos y el del ingeniero que escribe simulación a mano. La nueva función es revisar y calibrar lo que produce el modelo.</p></div>
+    <div class="q"><h3>7. ¿El modelo escribe su propia prueba?</h3><p>En el ejemplo de Google, Argon arma el entorno y verifica <code>reward == 1.0</code> en él. DroneBench registra trampa en hasta el 66% de las ejecuciones de un modelo. Separa quién arma, quién juzga y quién verifica.</p></div>
+    <div class="q"><h3>8. ¿Quién regula?</h3><p>En la UE, el Reglamento de Máquinas rige desde el 20/01/2027 y exige evaluación por terceros cuando la seguridad depende de IA. El mínimo práctico: registrar el modelo, la simulación que aprobó y el resultado en lo real.</p></div>
+  </div>
+</div></section>
+
+<section id="humanoides"><div class="wrap">
+  <span class="chip">Humanoides</span>
+  <h2>¿Real2Sim acelera el entrenamiento de humanoides?</h2>
+  <p class="sub">Sí, y las mejoras ya son relevantes. En la simulación, varias copias del humanoide entrenan en paralelo, sin desgastar el equipo. Texto completo, con fuentes y verificación, en <a href="https://github.com/inematds/robotica-real2sim/blob/main/docs/HUMANOIDES.md">docs.HUMANOIDES.md</a>.</p>
+  <div class="grid g4">
+    <div class="q"><div class="big">+40%</div><h3>Rendimiento de GR00T N1</h3><p>Con datos sintéticos + reales, frente a solo datos reales.</p></div>
+    <div class="q"><div class="big">780 mil</div><h3>Trayectorias generadas</h3><p>Movimientos artificiales creados en 11 horas.</p></div>
+    <div class="q"><div class="big">6.500 h</div><h3>Volumen equivalente</h3><p>En duración de demostraciones humanas.</p></div>
+    <div class="q"><div class="big">591×</div><h3>Velocidad de generación</h3><p>6.500 h de trayectorias en 11 h. Es generación de datos, no todo el entrenamiento más rápido.</p></div>
+  </div>
+  <p class="mut" style="font-size:.9rem;margin-top:12px">Datos de NVIDIA, marzo de 2025 (<a href="https://developer.nvidia.com/blog/building-a-synthetic-motion-generation-pipeline-for-humanoid-robot-learning">blog técnico</a>).</p>
+
+  <h3 style="margin-top:34px">Dónde más ayuda la simulación</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Capacidad</th><th>Mejora potencial</th></tr>
+    <tr><td><strong>Aprender a caminar</strong></td><td>Probar caídas y terrenos sin romper el robot</td></tr>
+    <tr><td><strong>Equilibrio</strong></td><td>Simular empujones, tropiezos y distintas cargas</td></tr>
+    <tr><td><strong>Manipulación</strong></td><td>Aprender a agarrar objetos de varios tamaños</td></tr>
+    <tr><td><strong>Coordinación de las manos</strong></td><td>Generar muchos intentos de movimientos precisos</td></tr>
+    <tr><td><strong>Entornos nuevos</strong></td><td>Preparar comportamientos antes de la implementación</td></tr>
+    <tr><td><strong>Seguridad</strong></td><td>Probar situaciones peligrosas de forma virtual</td></tr>
+  </table></div>
+
+  <div class="grid g2" style="margin-top:28px">
+    <div class="q"><div class="big">1.620×</div><h3>Marcha de Unitree G1 en Isaac Lab</h3><p>En una RTX 4090, cada segundo de computación equivale a unos 27 minutos de experiencia virtual, con 4.096 entornos en paralelo. Se debe al paralelismo: el robot no se volvió 1.620× más inteligente. Es un cálculo basado en la <a href="https://isaac-sim.github.io/IsaacLab/v3.0.0-beta/source/overview/reinforcement-learning/performance_benchmarks.html">tabla de benchmarks</a> y varía según la versión.</p></div>
+    <div class="q"><div class="big">8 acciones</div><h3>G1 en la construcción (2026)</h3><p>Entre ellas, empujar y arrastrar una carretilla. Cada acción pasó primero por una simulación con dos motores de física, y solo las aprobadas se probaron en el robot real. Locomoción, todavía sin autonomía en la obra (<a href="https://arxiv.org/pdf/2608.01600">arXiv 2608.01600</a>).</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">Dónde encaja el Real2Sim de INEMA</h3>
+  <p>La oportunidad no consiste en competir con Isaac Lab, sino en <strong class="amb">automatizar la creación del entorno donde aprenderá el humanoide</strong>. Grabar una cocina o una fábrica, generar el gemelo digital, preparar las tareas, entrenar al humanoide virtual, validar y solo entonces llevarlo al robot. No basta con reconstruir el lugar: hay que modelar contactos, puertas y cajones, sensores y la dinámica del propio humanoide. La referencia más cercana es <a href="https://video2sim2real.github.io/">Video2Sim2Real</a> (junio de 2026): una habilidad de manipulación a partir de un único video humano, refinada en la simulación y transferida al robot.</p>
+
+  <h3 style="margin-top:28px">Lo que aún falta resolver: la brecha de realidad (reality gap)</h3>
+  <ul style="color:var(--mut)">
+    <li>La mano virtual sostiene el vaso; la mano física puede resbalar.</li>
+    <li>El equilibrio calculado puede fallar en un piso desconocido.</li>
+    <li>Pequeñas diferencias de peso, fricción o retraso de los motores pueden comprometer el movimiento.</li>
+    <li>Una política entrenada para un cuerpo puede no funcionar en otro sin adaptación.</li>
+  </ul>
+  <div class="q" style="margin-top:20px"><h3>La pregunta que vale la pena investigar</h3><p>¿Cuánto cuesta y cuánto tiempo lleva enseñar una tarea nueva a un humanoide con Real2Sim2Real, en comparación con enseñársela mediante demostraciones humanas? Con la misma tarea y el mismo robot, esta comparación demuestra mucho más que cifras aisladas sobre la velocidad de simulación.</p></div>
+</div></section>
+
+<section id="aprender"><div class="wrap">
+  <span class="chip">En la práctica</span>
+  <h2>Cómo recibe instrucciones y aprende el robot</h2>
+  <p class="sub">La foto recrea el lugar; quien enseña es la simulación, con miles de variaciones de la misma tarea. Texto completo, con el paso a paso del SO-101, en <a href="https://github.com/inematds/robotica-real2sim/blob/main/docs/APRENDER.md">docs/APRENDER.md</a>.</p>
+
+  <h3>Qué se introduce</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Entrada</th><th>Para qué sirve</th></tr>
+    <tr><td><strong>1 foto</strong></td><td>Mesa sencilla, todo a la vista. Es lo que ya funciona aquí.</td></tr>
+    <tr><td><strong>3–4 fotos desde distintos ángulos</strong></td><td>Mejores medidas y objetos ocultos. Las medidas son lo que más suele fallar.</td></tr>
+    <tr><td><strong>Secuencia de fotos</strong></td><td>Tarea de varias etapas: cada foto es el estado que el robot necesita alcanzar.</td></tr>
+    <tr><td><strong>Video de una persona realizando la tarea</strong></td><td>Enseña el cómo, no solo el lugar: el movimiento humano se convierte en movimiento del robot, refinado en la simulación.</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:30px">Cómo llega la instrucción al motor</h3>
+  <div class="grid g3">
+    <div class="q"><div class="big">1</div><h3>Plan</h3><p>La IA escribe «tomar el cubo, llevarlo a la bandeja, soltarlo». Una vez por tarea.</p></div>
+    <div class="q"><div class="big">2</div><h3>Movimiento</h3><p>La posición de la pinza se convierte en el ángulo de cada articulación (cinemática inversa), de 10 a 50 veces por segundo.</p></div>
+    <div class="q"><div class="big">3</div><h3>Motor</h3><p>Posición objetivo de cada servo por USB hasta la placa del brazo, cientos de veces por segundo.</p></div>
+  </div>
+  <p style="margin-top:14px">Hoy funciona el modo <strong class="amb">programado</strong>: la IA planifica, la simulación comprueba y el brazo ejecuta. El siguiente es el modo <strong class="amb">aprendido</strong>: una red neuronal observa la cámara y las articulaciones y decide la siguiente acción, en un ciclo continuo.</p>
+
+  <h3 style="margin-top:30px">Cómo son los datos</h3>
+  <p class="mut">Cada intento es un episodio: en cada instante, lo que vio el robot y lo que hizo.</p>
+  <pre>episodio 0007 · «Poner el cubo rojo en la bandeja gris.»
+t=0,0  cámaras: arriba, muñeca   articulaciones: [0,10 -0,50 0,80 …]
+       acción: articulaciones objetivo [0,12 -0,48 0,79 …]   pinza: abierta
+t=0,1  …
+fin    éxito = sí</pre>
+
+  <div class="grid g4" style="margin-top:22px">
+    <div class="q"><div class="big">50/50</div><h3>Episodios con cámaras</h3><p>Generados en 30 s a partir de la foto de la mesa.</p></div>
+    <div class="q"><div class="big">4.361</div><h3>Cuadros en LeRobot</h3><p>A 10 Hz, con estado, acción y dos cámaras.</p></div>
+    <div class="q"><div class="big">69 s</div><h3>Exportación</h3><p>Mediante la API oficial de LeRobot 0.6.1, en una CPU.</p></div>
+    <div class="q"><div class="big">9,7 MB</div><h3>Dataset listo</h3><p>Se vuelve a abrir en LeRobot, listo para entrenar.</p></div>
+  </div>
+  <pre style="margin-top:16px">./instalar.sh --lerobot
+./r2s.py episodios exemplos/mesa-foto/cena.json eps/ -n 50 --imagens
+./r2s.py exportar eps/ dataset/</pre>
+
+  <h3 style="margin-top:30px">Cómo aprende en el mundo real</h3>
+  <div class="grid g2">
+    <div class="q"><h3>1. Brazo maestro</h3><p>Mueves el brazo líder con la mano, el seguidor lo copia y todo queda grabado. Con 50 a 100 demostraciones, una política ACT ya aprende una tarea sencilla.</p></div>
+    <div class="q"><h3>2. Combinar con la simulación</h3><p>Miles de episodios sintéticos aportan variedad; unas pocas demostraciones reales corrigen la física en la que se equivocó la simulación.</p></div>
+    <div class="q"><h3>3. Corrección durante el uso</h3><p>El robot lo intenta, tú intervienes cuando se equivoca y la corrección se convierte en un dato nuevo (DAgger).</p></div>
+    <div class="q"><h3>4. Ciclo continuo</h3><p>Cada fallo en el mundo real se incorpora al conjunto de datos y la política se vuelve a entrenar. El ensayo y error directamente en el mundo real existe, pero es lento y desgasta el equipo.</p></div>
+  </div>
+
+  <h3 style="margin-top:30px">Tengo un SO-101: ¿qué hago?</h3>
+  <div class="phase"><div class="tag">1–4</div><div class="d"><strong>Montar, instalar y calibrar</strong><span>Par líder + seguidor, 1 o 2 cámaras USB. <code>pip install "lerobot[feetech,core-scripts,training]"</code>, después <code>lerobot-find-port</code>, <code>lerobot-setup-motors</code>, <code>lerobot-calibrate</code> y <code>lerobot-teleoperate</code> para ver cómo el seguidor copia al líder.</span></div></div>
+  <div class="phase"><div class="tag">5</div><div class="d"><strong>Gemelo de tu mesa</strong><span>Foto, escena, episodios con cámaras y exportación, con este repositorio.</span></div></div>
+  <div class="phase"><div class="tag">6</div><div class="d"><strong>Grabar demostraciones reales</strong><span>De 50 a 100 con <code>lerobot-record</code>, variando la posición de los objetos; <code>--dataset.push_to_hub=false</code> deja todo en local.</span></div></div>
+  <div class="phase"><div class="tag">7–8</div><div class="d"><strong>Entrenar y ejecutar</strong><span><code>lerobot-train --policy.type=act</code> y <code>lerobot-rollout</code> en el brazo, despacio y con la parada a mano.</span></div></div>
+  <div class="phase"><div class="tag">9–10</div><div class="d"><strong>Corregir y medir</strong><span><code>--strategy.type=dagger</code> para corregir; tasa de aciertos en 20 intentos: solo sintético, solo real y ambos juntos.</span></div></div>
+  <p class="mut" style="font-size:.9rem;margin-top:12px">El brazo de la simulación todavía es el Franka Panda: el dato sintético sirve directamente para el SO-101 después de cambiar el modelo por el de MuJoCo Menagerie.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <span class="chip">Próximos pasos</span>
+  <h2>Del gemelo al brazo de verdad</h2>
+  <p class="sub">Lo que ya existe y el camino para quien quiera llevarlo a lo real.</p>
+  <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Foto → gemelo → datos → prueba</strong><span>Panda del Menagerie, generador en lazo cerrado, episodios con anotación en 4 niveles, plan probado con y sin espacios, 12 pruebas.</span></div></div>
+  <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Episodios en formato LeRobot</strong><span><code>r2s.py exportar</code>: 50 episodios con cámaras se vuelven un dataset que LeRobot abre y entrena (<a href="#aprender">en la práctica</a>).</span></div></div>
+  <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Error de medida, esfuerzo y modelos</strong><span>Prueba con tamaño variado y peor caso, prueba cruzada entre escenas, luna/Astra/Sol/Fable comparados, lata acostada (<a href="#erro-medida">resultados</a>).</span></div></div>
+  <div class="phase"><div class="tag">En curso</div><div class="d"><strong>SO-101 en un proyecto propio</strong><span>El brazo elegido (Hiwonder SO-ARM101) tiene un repositorio aparte, <a href="https://github.com/inematds/robotica-so101">robotica-so101</a>, para no tocar este. Empieza por el gemelo del SO-101 (Fase 0).</span></div></div>
+  <div class="phase"><div class="tag">Pendiente</div><div class="d"><strong>Mesa real medida con cinta</strong><span>Foto real, cada objeto medido; el error de cada modelo de visión se vuelve un número y reemplaza el 15% estimado.</span></div></div>
+  <div class="phase"><div class="tag">Pendiente</div><div class="d"><strong>Prueba en el brazo físico</strong><span>El mismo plan 20 veces en el brazo, con la tasa real junto a las tres tasas de la simulación.</span></div></div>
+  <div class="phase"><div class="tag">Pendiente</div><div class="d"><strong>Detalles de la prueba</strong><span>Claude Opus en esfuerzo alto; más intentos y semillas en las filas que oscilan; que la prueba elija sola entre lata de pie o acostada.</span></div></div>
+  <div class="phase"><div class="tag">Después</div><div class="d"><strong>Entrenar una política</strong><span>Ajustar un VLA abierto (OpenVLA, pi0) o ACT con los episodios y medir en el brazo real, con y sin datos sintéticos.</span></div></div>
+  <div class="phase"><div class="tag">Regla</div><div class="d"><strong>Nada va a lo real sin prueba</strong><span>Todo plan pasa por <code>r2s.py provar --pior-caso</code> antes de mover un motor.</span></div></div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="pill">MuJoCo 3.15</div><div class="pill">Franka Panda · Menagerie</div><div class="pill">Python</div><div class="pill">Codex CLI</div>
+    <p style="margin-top:18px">robotica-real2sim · réplica abierta y didáctica, MIT ·
+      <a href="https://github.com/inematds/robotica-real2sim">inematds/robotica-real2sim</a> ·
+      <a href="https://inema.club">INEMA.CLUB</a></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var KEY='robotica-real2sim-theme';
+    var b=document.body, t=document.getElementById('themeToggle');
+    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
+    t.addEventListener('click',function(){
+      var light=b.classList.toggle('light');
+      t.textContent=light?'☀️':'🌙';
+      localStorage.setItem(KEY, light?'light':'dark');
+    });
+  })();
+</script>
+</body>
+</html>
