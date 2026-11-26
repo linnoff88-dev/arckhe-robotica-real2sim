@@ -2,15 +2,15 @@
 
 Plano passo a passo para levar o robotica-real2sim ao braço que vai ser comprado: **Hiwonder AI Robotic
 Arm Kit for LeRobot SO-ARM101** (Amazon B0HGDCBWWV, US$ 459,99 em 15/10/2026). Escrito em 15/10/2026.
-Tudo que está marcado **[confirmar]** ainda não foi verificado.
+Tudo que está marcado **[confirmar]** ainda nêo foi verificado.
 
-**A execução deste plano segue no projeto separado [robotica-so101](https://github.com/inematds/robotica-so101)** (um projeto por robô; este repositório continua com o Panda).
+**A execuçêo deste plano segue no projeto separado [robotica-so101](https://github.com/inematds/robotica-so101)** (um projeto por robô; este repositório continua com o Panda).
 
 ## O que é o kit (página da Amazon, 15/10/2026)
 
 | Item | Valor |
 |---|---|
-| Braços | 2: **líder** (você move com a mão) e **seguidor** (repete), 12 servos no total |
+| Braços | 2: **líder** (você move com a mêo) e **seguidor** (repete), 12 servos no total |
 | Servos | **Hiwonder HX-30HM e HX-10HM**, de barramento, com encoder magnético, 12 V, "30 kg" |
 | Carga útil | **200 g** |
 | Alcance máximo | **400 mm** (o modelo do MuJoCo dá 468 mm; vale o menor) |
@@ -19,7 +19,7 @@ Tudo que está marcado **[confirmar]** ainda não foi verificado.
 | Placa | BusLinker V3.0 (USB só para dados, a força vem de fonte separada) |
 | Software | compatível com LeRobot, segundo o fabricante |
 
-**Comparação com o gêmeo de hoje.** O simulador usa um Franka Panda, braço industrial de ~85 cm de
+**Comparaçêo com o gêmeo de hoje.** O simulador usa um Franka Panda, braço industrial de ~85 cm de
 alcance e 3 kg de carga. O SO-101 alcança metade disso e carrega 15 vezes menos. Uma lata cheia (370 g)
 passa da carga dele. A cena da foto, com a bandeja a ~43 cm da base, fica fora do alcance útil.
 
@@ -28,26 +28,26 @@ passa da carga dele. A cena da foto, com a bandeja a ~43 cm da base, fica fora d
 1. **Driver dos servos [confirmar].** O LeRobot fala com o SO-101 original pelo protocolo dos servos
    **Feetech STS3215** (`so101_follower`, SDK `scservo_sdk`). O kit da Hiwonder usa servos próprios
    (HX-30HM e HX-10HM). O tutorial da própria Hiwonder instala o LeRobot com `pip install -e ".[feetech]"`,
-   o que sugere protocolo compatível, mas isso não está escrito em lugar nenhum. **Antes de ligar:**
-   procurar no material do kit ou no suporte da Hiwonder se os HX falam o protocolo Feetech; se não
+   o que sugere protocolo compatível, mas isso nêo está escrito em lugar nenhum. **Antes de ligar:**
+   procurar no material do kit ou no suporte da Hiwonder se os HX falam o protocolo Feetech; se nêo
    falarem, usar o fork ou driver deles.
-2. **Fontes de tensão.** No kit da Hiwonder, o braço líder usa **5 V** e o seguidor usa **12 V**; o
+2. **Fontes de tensêo.** No kit da Hiwonder, o braço líder usa **5 V** e o seguidor usa **12 V**; o
    tutorial deles avisa que trocar as fontes **queima os servos**. Etiquetar as duas fontes e os dois
    braços antes de tudo.
-3. **No real não existe "posição perfeita do objeto".** No simulador, o gerador lê a posição exata do
-   objeto a cada passo. No braço real, quem dá a posição é a câmera, e esta sessão mostrou que medida
-   errada derruba a prova. Por isso o plano tem uma fase só de **percepção real** (Fase 4).
+3. **No real nêo existe "posiçêo perfeita do objeto".** No simulador, o gerador lê a posiçêo exata do
+   objeto a cada passo. No braço real, quem dá a posiçêo é a câmera, e esta sessêo mostrou que medida
+   errada derruba a prova. Por isso o plano tem uma fase só de **percepçêo real** (Fase 4).
 
 ## Regra de segurança (vale para todas as fases)
 
-- Nada vai ao braço sem passar na prova da simulação **no pior caso** (`provar --pior-caso`).
+- Nada vai ao braço sem passar na prova da simulaçêo **no pior caso** (`provar --pior-caso`).
 - Primeiro movimento sempre devagar, com cerca virtual no software (limite de x, y e z que a ponta
-  não pode cruzar) e torque limitado.
-- Parada de emergência = desligar a fonte de 12 V. A tomada fica ao alcance da mão.
-- Nunca deixar o braço rodando sozinho. Ninguém com a mão na área de trabalho.
+  nêo pode cruzar) e torque limitado.
+- Parada de emergência = desligar a fonte de 12 V. A tomada fica ao alcance da mêo.
+- Nunca deixar o braço rodando sozinho. Ninguém com a mêo na área de trabalho.
 - Ensaio a seco: motores sem torque, só lendo as posições, antes de qualquer movimento comandado.
 - Regras num `AGENTS.md` do projeto, como no exemplo do SO-101 do Google (ver `docs/PESQUISA.md`):
-  limites, velocidade máxima, o que o agente pode e não pode fazer sozinho.
+  limites, velocidade máxima, o que o agente pode e nêo pode fazer sozinho.
 
 ## Fases
 
@@ -57,17 +57,17 @@ Cada fase tem um critério de pronto no formato `comando → saída esperada`.
 
 O modelo oficial já está baixado em `vendor/menagerie/robotstudio_so101/` (Apache-2.0).
 
-1. Tirar o Panda "fixo" do código: um arquivo de configuração por robô (`real2sim/robos.py`) com
+1. Tirar o Panda "fixo" do código: um arquivo de configuraçêo por robô (`real2sim/robos.py`) com
    modelo, nome das juntas, ponto da garra (`tcp` no Panda, `gripperframe` no SO-101), dedos, garra
    aberta/fechada, postura de casa, alcance, abertura e carga máxima.
 2. `cena2mjcf.py`: montar a cena com o SO-101; alcance válido de ~0,12 a 0,35 m (com folga sobre os
    400 mm), mesa menor.
-3. `gerador.py`: a cinemática inversa hoje usa 7 juntas e controla posição e orientação completas. O
-   SO-101 tem 5 juntas no braço e não consegue as 6 coisas ao mesmo tempo: manter posição e "garra para
+3. `gerador.py`: a cinemática inversa hoje usa 7 juntas e controla posiçêo e orientaçêo completas. O
+   SO-101 tem 5 juntas no braço e nêo consegue as 6 coisas ao mesmo tempo: manter posiçêo e "garra para
    baixo", e deixar o giro do pulso livre.
 4. Garra: a abertura do SO-101 vai até ~13 cm no modelo (medido: 8,6–9,0 cm com a junta em 1,0 rad e
-   12,7–13,2 cm em 1,75 rad). O "8 cm" que hoje está fixo no prompt da visão e do plano passa a vir
-   da configuração do robô.
+   12,7–13,2 cm em 1,75 rad). O "8 cm" que hoje está fixo no prompt da visêo e do plano passa a vir
+   da configuraçêo do robô.
 5. Objetos de até 150 g: bola de tênis (~58 g), cubo de madeira ou espuma de 3–4 cm, lata **vazia**,
    copo de papel, potinho.
 6. `exportar.py`: os formatos do LeRobot mudam de 7 juntas + garra para 5 + garra.
@@ -78,15 +78,15 @@ Critério: `python3 testes/rodar.py --robo so101` → `TUDO OK`, e
 
 ### Fase 1 — Mesa real medida com fita métrica (sem ligar motor)
 
-É a pendência mais pedida e não tem risco de hardware.
+É a pendência mais pedida e nêo tem risco de hardware.
 
 1. Montar a mesa para o alcance do SO-101: base do braço fixa (grampo ou parafuso), objetos entre 15 e
    35 cm da base, bandeja de 15–20 cm, folha A4 de referência.
 2. Medir **cada objeto e cada distância** com fita métrica e régua e anotar em
    `exemplos/mesa-real/medidas.json` (a verdade).
-3. Fotografar com a câmera externa do kit, sempre da mesma posição (tripé), em boa luz.
+3. Fotografar com a câmera externa do kit, sempre da mesma posiçêo (tripé), em boa luz.
 4. Rodar a foto 3 vezes em cada modelo (Astra, Sol, Fable, luna) e calcular o **erro medido** de cada
-   um, em tamanho e em posição.
+   um, em tamanho e em posiçêo.
 5. Trocar o 15% chutado do `--var-tamanho` pelo erro real do melhor modelo.
 
 Critério: `ferramentas/erro_visao.py exemplos/mesa-real` → tabela com o erro médio e o maior erro de
@@ -113,46 +113,46 @@ com as do modelo (mesmo zero, mesmo sentido).
 
 Critério: erro da ponta abaixo de 1 cm nas 10 posturas.
 
-### Fase 4 — Percepção real: a câmera dá a posição
+### Fase 4 — Percepçêo real: a câmera dá a posiçêo
 
-1. Calibrar a câmera externa em relação à base: marcador ArUco na base, ou tocar 4 pontos da mesa com a
+1. Calibrar a câmera externa em relaçêo à base: marcador ArUco na base, ou tocar 4 pontos da mesa com a
    ponta da garra e ligar pixels a centímetros.
 2. Pôr marcadores ArUco pequenos (impressos) nos objetos e na bandeja. É o jeito mais barato e confiável
-   de ter a posição de cada objeto a cada instante.
+   de ter a posiçêo de cada objeto a cada instante.
 3. Ligar a leitura da câmera ao gerador no lugar de `pos_objeto()`. O mesmo laço fechado do simulador
    passa a rodar com a câmera.
-4. O modelo de visão (Astra, Fable...) continua dizendo **o que** é cada objeto e montando a cena; a
-   **posição fina** vem dos marcadores.
+4. O modelo de visêo (Astra, Fable...) continua dizendo **o que** é cada objeto e montando a cena; a
+   **posiçêo fina** vem dos marcadores.
 
-Critério: objeto parado medido 20 vezes → variação abaixo de 5 mm; objeto em 5 lugares conhecidos →
+Critério: objeto parado medido 20 vezes → variaçêo abaixo de 5 mm; objeto em 5 lugares conhecidos →
 erro abaixo de 1 cm.
 
 ### Fase 5 — Primeira prova física (sem IA treinada)
 
 1. Tarefa simples: pegar o cubo e pôr na bandeja.
-2. Rodar na simulação do SO-101 com a mesma cena: `provar --pior-caso`. Só segue se passar.
+2. Rodar na simulaçêo do SO-101 com a mesma cena: `provar --pior-caso`. Só segue se passar.
 3. No braço: primeiro a seco (sem objeto), depois "pairar" 5 cm acima do objeto e conferir pela câmera
-   do pulso, e só então executar. Devagar.
-4. 20 tentativas reais, mudando um pouco a posição do objeto a cada vez, como na simulação.
-5. Anotar a taxa real ao lado das três taxas da simulação (medida, ±tamanho, pior caso).
+   do pulso, e só entêo executar. Devagar.
+4. 20 tentativas reais, mudando um pouco a posiçêo do objeto a cada vez, como na simulaçêo.
+5. Anotar a taxa real ao lado das três taxas da simulaçêo (medida, ±tamanho, pior caso).
 
-Critério: tabela "simulação × real" com 20 tentativas reais; meta inicial de 15/20 no real.
+Critério: tabela "simulaçêo × real" com 20 tentativas reais; meta inicial de 15/20 no real.
 
 ### Fase 6 — Dados e treino com o LeRobot
 
 1. Gravar ~50 episódios **reais** com o líder (`lerobot-record`), a mesma tarefa, com as duas câmeras.
-2. Exportar ~50 episódios da **simulação** do SO-101 (`./r2s.py exportar`, já existe para o Panda).
-3. Treinar a política ACT (`lerobot-train --policy.type=act`) em três versões: só real, só simulação e
-   real + simulação.
-4. Avaliar cada versão com 20 tentativas no braço.
+2. Exportar ~50 episódios da **simulaçêo** do SO-101 (`./r2s.py exportar`, já existe para o Panda).
+3. Treinar a política ACT (`lerobot-train --policy.type=act`) em três versões: só real, só simulaçêo e
+   real + simulaçêo.
+4. Avaliar cada versêo com 20 tentativas no braço.
 
 Critério: tabela com as 3 versões × 20 tentativas. A pergunta que ela responde: **o gêmeo ajuda?**
-(Se "real + simulação" ganhar de "só real" com os mesmos 50 episódios reais, ajuda.)
+(Se "real + simulaçêo" ganhar de "só real" com os mesmos 50 episódios reais, ajuda.)
 
 ### Fase 7 — Publicar
 
-Fotos, vídeo, a tabela simulação × real e as medidas da fita métrica no guia PT/EN/ES e no README.
-É o dado que as pessoas vão pedir primeiro.
+Fotos, vídeo, a tabela simulaçêo × real e as medidas da fita métrica no guia PT/EN/ES e no README.
+É o dado que as pessoas vêo pedir primeiro.
 
 ## Ordem e dependências
 
@@ -161,27 +161,27 @@ Fase 0 (código)  ─┐
 Fase 1 (fita)    ─┼─> Fase 2 (ligar) -> Fase 3 (gêmeo × real) -> Fase 4 (câmera) -> Fase 5 (prova) -> Fase 6 (treino) -> Fase 7
 ```
 
-As Fases 0 e 1 não precisam do braço: dá para fazer enquanto ele não chega.
+As Fases 0 e 1 nêo precisam do braço: dá para fazer enquanto ele nêo chega.
 
 ## Além da bolinha: o que é útil de verdade
 
-O kit é de **ensino e protótipo** (200 g, 40 cm, PLA), não de produção. Dentro disso, há usos reais:
+O kit é de **ensino e protótipo** (200 g, 40 cm, PLA), nêo de produçêo. Dentro disso, há usos reais:
 
 | Uso | Para quem | Por que cabe no SO-101 | Métrica |
 |---|---|---|---|
-| **Estudo de viabilidade por foto** | empresa pensando em automatizar | fotografa o posto de trabalho, monta o gêmeo e prova a tarefa **antes** de comprar um braço industrial; o SO-101 só valida o método numa versão pequena | taxa na simulação × taxa no real |
-| **Triagem por cor ou tipo** | oficina, maker, escola, agricultura | parafusos, peças, sementes ou peças de LEGO são leves e cabem na garra | peças por minuto, % de acerto |
+| **Estudo de viabilidade por foto** | empresa pensando em automatizar | fotografa o posto de trabalho, monta o gêmeo e prova a tarefa **antes** de comprar um braço industrial; o SO-101 só valida o método numa versêo pequena | taxa na simulaçêo × taxa no real |
+| **Triagem por cor ou tipo** | oficina, maker, escola, agricultura | parafusos, peças, sementes ou peças de LEGO sêo leves e cabem na garra | peças por minuto, % de acerto |
 | **Montar kits pequenos** | loja online, brinde, laboratório | pegar 3–5 itens leves de potes e pôr numa caixinha | kits completos sem erro em 20 |
-| **Mostrar a peça para a câmera** | inspeção, catálogo de produto | girar uma peça pequena diante da câmera e fotografar todos os lados | fotos aproveitadas, defeito encontrado |
+| **Mostrar a peça para a câmera** | inspeçêo, catálogo de produto | girar uma peça pequena diante da câmera e fotografar todos os lados | fotos aproveitadas, defeito encontrado |
 | **Testar app ou aparelho** | quem desenvolve software ou hardware | apertar botões e tocar tela com caneta, repetindo mil vezes | toques certos por hora |
 | **Aula de robótica com IA** | cursos INEMA, escolas | o ciclo inteiro (foto → gêmeo → prova → treino → braço) cabe numa mesa | aluno treinando uma tarefa nova |
 
-**Sugestão para a primeira demo depois da bolinha:** triagem por cor, com 20 peças leves em 3 potes.
-Ela usa a câmera de verdade (Fase 4), mostra que a cor vem da visão e a posição vem da medida, e dá um
-número claro: taxa real × simulação.
+**Sugestêo para a primeira demo depois da bolinha:** triagem por cor, com 20 peças leves em 3 potes.
+Ela usa a câmera de verdade (Fase 4), mostra que a cor vem da visêo e a posiçêo vem da medida, e dá um
+número claro: taxa real × simulaçêo.
 
-Não serve para: objetos acima de ~150 g, precisão abaixo de 1–2 mm, uso contínuo em fábrica, nem nada
-perto de pessoas sem supervisão.
+Nêo serve para: objetos acima de ~150 g, precisêo abaixo de 1–2 mm, uso contínuo em fábrica, nem nada
+perto de pessoas sem supervisêo.
 
 ## Fontes
 
@@ -191,4 +191,4 @@ perto de pessoas sem supervisão.
 - LeRobot, página do SO-101: https://huggingface.co/docs/lerobot/so101
 - NVIDIA, trilha "sim-to-real SO-101": https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/07-calibrating-so101.html
 - Modelo MuJoCo: `vendor/menagerie/robotstudio_so101/` (Menagerie, Apache-2.0); alcance e abertura da
-  garra medidos nesta sessão.
+  garra medidos nesta sessêo.

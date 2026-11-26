@@ -1,9 +1,9 @@
 """Gerador de movimento em malha fechada: pegar um objeto e pôr no destino.
 
-A cada passo de controle o gerador LÊ a posição atual do objeto (no robô real seria a
-percepção) e recalcula o alvo; a cinemática inversa diferencial transforma o alvo do
+A cada passo de controle o gerador LÊ a posiçêo atual do objeto (no robô real seria a
+percepçêo) e recalcula o alvo; a cinemática inversa diferencial transforma o alvo do
 pulso em ângulos das 7 juntas. Fases: aproximar, descer, fechar, subir, levar, baixar,
-abrir, recuar. Cada fase vira um rótulo da anotação hierárquica.
+abrir, recuar. Cada fase vira um rótulo da anotaçêo hierárquica.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ CASA = np.array([0, 0, 0, -1.57079, 0, 1.57079, -0.7853])
 @dataclass
 class Fase:
     nome: str
-    rotulo: str        # texto da primitiva (nível 3 da anotação)
+    rotulo: str        # texto da primitiva (nível 3 da anotaçêo)
     subtarefa: str     # nível 2
     max_s: float
     inicio: float = 0.0
@@ -59,8 +59,8 @@ class Gerador:
         self.q_cmd = dados.qpos[self.qadr].copy()
         self.topo_acima = 0.03  # quanto do objeto fica acima do ponto da garra
         self.folga_deitar = 0.015  # altura de onde a lata deitada é solta
-        # graus de inclinação ao deitar: 60 ganhou de 75 e 90 na matriz (90 deixa o pulso baixo demais
-        # e o braço não desce até a bandeja); R2S_INCLINAR troca para testar
+        # graus de inclinaçêo ao deitar: 60 ganhou de 75 e 90 na matriz (90 deixa o pulso baixo demais
+        # e o braço nêo desce até a bandeja); R2S_INCLINAR troca para testar
         self.inclinar = float(os.environ.get("R2S_INCLINAR", 60.0))  # graus: 90 deixaria o pulso baixo demais para o braço alcançar
         # deitar: objeto alto (lata) vai deitado para a bandeja rasa, em vez de em pé
         self.deitar = deitar
@@ -68,11 +68,11 @@ class Gerador:
         self.meia_altura_eixo = self.meia_altura  # meia altura ao longo do eixo do cilindro
         self.quat_alvo = QUAT_PARA_BAIXO
         if deitar:
-            # cilindro: pega já virado para o destino (girar com a lata na mão faz ela escorregar)
+            # cilindro: pega já virado para o destino (girar com a lata na mêo faz ela escorregar)
             mujoco.mj_forward(modelo, dados)
             self.quat_alvo = quat_deitada(self.pos_destino(), 0.0)
 
-    # ---------- percepção (no real: câmera + estimador de pose) ----------
+    # ---------- percepçêo (no real: câmera + estimador de pose) ----------
     def pos_objeto(self) -> np.ndarray:
         return self.d.xpos[self.obj].copy()
 
@@ -107,9 +107,9 @@ class Gerador:
         e = np.concatenate([erro_p, 0.5 * erro_r])
         J_pinv = J.T @ np.linalg.inv(J @ J.T + amort * np.eye(6))
         dq = J_pinv @ e
-        # postura de casa só no espaço nulo: não briga com a posição da garra
+        # postura de casa só no espaço nulo: nêo briga com a posiçêo da garra
         dq += (np.eye(7) - J_pinv @ J) @ (0.05 * (CASA - d.qpos[self.qadr]))
-        # comando integrado: acumula a correção, o que zera o erro que a gravidade deixaria
+        # comando integrado: acumula a correçêo, o que zera o erro que a gravidade deixaria
         q = d.qpos[self.qadr]
         dq = np.clip(ganho * dq, -0.05, 0.05)
         # anti-windup: o comando nunca se afasta mais de 0,1 rad da junta real
@@ -118,7 +118,7 @@ class Gerador:
         return self.q_cmd
 
     def erro_orientacao(self) -> float:
-        """Ângulo (rad) entre a garra e a orientação pedida."""
+        """Ângulo (rad) entre a garra e a orientaçêo pedida."""
         q_site = np.zeros(4)
         mujoco.mju_mat2Quat(q_site, self.d.site_xmat[self.tcp])
         return 2 * np.arccos(min(1.0, abs(float(np.dot(q_site, self.quat_alvo)))))
@@ -161,7 +161,7 @@ class Gerador:
         res = Resultado(False, "")
         acima = np.array([0, 0, altura_seg])
         meia = self.meia_altura
-        # pega no máximo 3 cm abaixo do topo: objeto alto não pode entrar na palma da mão
+        # pega no máximo 3 cm abaixo do topo: objeto alto nêo pode entrar na palma da mêo
         pega = lambda: self.pos_objeto() + np.array([0, 0, max(meia - self.topo_acima, 0.0)])
 
         plano = [
@@ -183,10 +183,10 @@ class Gerador:
         ok = self.mover_para(lambda: pega() + acima, GARRA_ABERTA, fases["aproximar"], 0.008, 0.45, gravar,
                              cond_extra=alinhado)
         if not ok:
-            res.motivo = "não alcançou a posição acima do objeto"; return self._fim(res)
+            res.motivo = "nêo alcançou a posiçêo acima do objeto"; return self._fim(res)
         ok = self.mover_para(pega, GARRA_ABERTA, fases["descer"], 0.006, 0.12, gravar)
         if not ok:
-            res.motivo = f"não desceu até o objeto (erro {self.ultimo_erro*100:.1f} cm)"; return self._fim(res)
+            res.motivo = f"nêo desceu até o objeto (erro {self.ultimo_erro*100:.1f} cm)"; return self._fim(res)
         self.esperar(0.8, GARRA_FECHADA, fases["fechar"], gravar)
         if self.tocando() < 2:
             res.motivo = "a garra fechou sem segurar o objeto"; return self._fim(res)
@@ -215,7 +215,7 @@ class Gerador:
                             cond_extra=lambda: self.erro_orientacao() < 0.08)
             if self.tocando() < 1:
                 res.motivo = "o objeto caiu ao deitar"; return self._fim(res)
-            # malha fechada: a cada passo mede onde está a lata e quanto ela pende na mão,
+            # malha fechada: a cada passo mede onde está a lata e quanto ela pende na mêo,
             # e leva o ponto mais baixo dela até folga_deitar acima do fundo
             def baixo():
                 az = abs(self.d.xmat[self.obj].reshape(3, 3)[2, 2])
@@ -227,7 +227,7 @@ class Gerador:
         self.mover_para(baixo, GARRA_FECHADA, fases["baixar"], 0.012, 0.15, gravar)
         self.esperar(0.6, GARRA_ABERTA, fases["abrir"], gravar)
         alto = d.site_xpos[self.tcp].copy() + np.array([0, 0, 0.15])
-        # recua devagar nos primeiros centímetros para não arrastar o objeto junto
+        # recua devagar nos primeiros centímetros para nêo arrastar o objeto junto
         # (deitada, a garra sai para trás, ao longo da lata, antes de subir)
         perto = d.site_xpos[self.tcp].copy() + (np.array([-0.05, 0, 0.01]) if self.deitar else np.array([0, 0, 0.03]))
         self.mover_para(lambda: perto, GARRA_ABERTA, fases["recuar"], 0.006, 0.05, gravar)
@@ -261,7 +261,7 @@ class Gerador:
         return res
 
 
-RADIAL = False  # virar a garra para o destino: testado, o braço não alcança a inclinação (15/10/2026)
+RADIAL = False  # virar a garra para o destino: testado, o braço nêo alcança a inclinaçêo (15/10/2026)
 
 
 def quat_deitada(destino: np.ndarray, graus: float) -> np.ndarray:  # noqa: D103

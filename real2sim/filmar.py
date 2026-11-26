@@ -67,7 +67,7 @@ def filmar(cena: dict, arquivo: str | Path, cameras=("geral",), largura=1280, al
             dr.rounded_rectangle((20, altura - int(altura * 0.1), 30 + dr.textlength(txt, font=f_grande) + 20,
                                   altura - 20), radius=10, fill=(12, 12, 16))
             dr.text((40, altura - int(altura * 0.09)), txt, font=f_grande, fill=(250, 204, 21))
-            dr.text((24, 18), f"t = {d.time:5.2f} s  (simulação MuJoCo)", font=f_peq, fill=(235, 235, 235))
+            dr.text((24, 18), f"t = {d.time:5.2f} s  (simulaçêo MuJoCo)", font=f_peq, fill=(235, 235, 235))
             if titulo:
                 dr.text((24, 18 + int(altura * 0.04)), titulo, font=f_peq, fill=(250, 204, 21))
         escritor.append_data(np.asarray(tela))

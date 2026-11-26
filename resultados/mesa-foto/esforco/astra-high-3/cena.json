@@ -74,5 +74,5 @@
   "destino": "bandeja_cinza",
   "descricao": "Colocar a lata_azul e depois a bola_verde na bandeja_cinza."
  },
- "confianca": "Dimensões aproximadas pela folha A4, assumida em paisagem. As bordas da mesa não aparecem: tamanho da mesa e origem são hipóteses, usando o centro inferior da imagem como origem provisória; posições absolutas precisam de calibração. Alturas, giros e massas são estimados; a massa da lata pressupõe que esteja cheia. O campo pegar indica o primeiro objeto; a tarefa inclui os dois objetos redondos."
+ "confianca": "Dimensões aproximadas pela folha A4, assumida em paisagem. As bordas da mesa nêo aparecem: tamanho da mesa e origem sêo hipóteses, usando o centro inferior da imagem como origem provisória; posições absolutas precisam de calibraçêo. Alturas, giros e massas sêo estimados; a massa da lata pressupõe que esteja cheia. O campo pegar indica o primeiro objeto; a tarefa inclui os dois objetos redondos."
 }

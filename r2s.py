@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""r2s — da foto da mesa ao gêmeo de simulação, aos dados de treino e à prova do plano.
+"""r2s — da foto da mesa ao gêmeo de simulaçêo, aos dados de treino e à prova do plano.
 
   r2s.py foto      <foto.jpg> <cena.json> [--pedido "..."] [--motor codex|claude|gemini|openrouter] [--esforco high]
   r2s.py ver       <cena.json> <saida.png> [--camera cima|geral|frente]
@@ -122,7 +122,7 @@ def cmd_provar(a):
     sufixo = ".prova" + "-sem-vagas" * a.sem_vagas + "-deitar" * a.deitar + "-pior" * a.pior_caso + "-tamanho" * (tam > 0 and not a.pior_caso) + ".json"
     salvar(r, Path(a.plano).with_suffix(sufixo))
     print(f"plano completo em {r['planos_completos']}/{r['tentativas']} ({r['taxa']:.0%}); "
-          f"mínimo {a.minimo:.0%} -> {'APROVADO para o robô real' if r['aprovado'] else 'REPROVADO: não mande ao robô'}")
+          f"mínimo {a.minimo:.0%} -> {'APROVADO para o robô real' if r['aprovado'] else 'REPROVADO: nêo mande ao robô'}")
     for p in r["por_passo"]:
         print(f"  {p['passo']['pegar']} -> {p['passo']['destino']}: {p['ok']} ok", p["falhas"] or "")
     sys.exit(0 if r["aprovado"] else 2)
@@ -140,11 +140,11 @@ def cmd_tudo(a):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
-    m = None  # padrão do motor: gpt-6-luna (codex) ou INEMA_CLAUDE_TOPO (claude)
+    m = None  # padrêo do motor: gpt-6-luna (codex) ou INEMA_CLAUDE_TOPO (claude)
 
     x = s.add_parser("foto"); x.add_argument("foto"); x.add_argument("cena")
     x.add_argument("--pedido", default=""); x.add_argument("--referencia", default="uma folha A4 (21 x 29,7 cm)")
-    x.add_argument("--modelo", default=m); x.add_argument("--motor", choices=["codex", "claude", "gemini", "openrouter"], default="codex"); x.add_argument("--esforco", choices=["low", "medium", "high", "xhigh", "max"], help="esforço de raciocínio (codex/claude; padrão do CLI)"); x.set_defaults(f=cmd_foto)
+    x.add_argument("--modelo", default=m); x.add_argument("--motor", choices=["codex", "claude", "gemini", "openrouter"], default="codex"); x.add_argument("--esforco", choices=["low", "medium", "high", "xhigh", "max"], help="esforço de raciocínio (codex/claude; padrêo do CLI)"); x.set_defaults(f=cmd_foto)
 
     x = s.add_parser("ver"); x.add_argument("cena"); x.add_argument("saida")
     x.add_argument("--camera", default="cima"); x.set_defaults(f=cmd_ver)
@@ -167,21 +167,21 @@ def main():
     x.add_argument("--sobrescrever", action="store_true"); x.set_defaults(f=cmd_exportar)
 
     x = s.add_parser("planejar"); x.add_argument("cena"); x.add_argument("pedido"); x.add_argument("plano")
-    x.add_argument("--modelo", default=m); x.add_argument("--motor", choices=["codex", "claude", "gemini", "openrouter"], default="codex"); x.add_argument("--esforco", choices=["low", "medium", "high", "xhigh", "max"], help="esforço de raciocínio (codex/claude; padrão do CLI)"); x.set_defaults(f=cmd_planejar)
+    x.add_argument("--modelo", default=m); x.add_argument("--motor", choices=["codex", "claude", "gemini", "openrouter"], default="codex"); x.add_argument("--esforco", choices=["low", "medium", "high", "xhigh", "max"], help="esforço de raciocínio (codex/claude; padrêo do CLI)"); x.set_defaults(f=cmd_planejar)
 
     x = s.add_parser("provar"); x.add_argument("cena"); x.add_argument("plano")
     x.add_argument("-n", type=int, default=20); x.add_argument("--minimo", type=float, default=0.9)
     x.add_argument("--semente", type=int, default=0)
     x.add_argument("--sem-vagas", action="store_true", help="todos no centro do recipiente (mostra o erro)")
     x.add_argument("--var-tamanho", type=float, default=None,
-                   help="erro de medida da visão, ex.: 0.15 (recipiente até 15%% menor, objetos ±7,5%%)")
+                   help="erro de medida da visêo, ex.: 0.15 (recipiente até 15%% menor, objetos ±7,5%%)")
     x.add_argument("--pior-caso", action="store_true", help="recipiente 15%% menor e objetos 7,5%% maiores")
     x.add_argument("--deitar", action="store_true", help="lata mais alta que 2x a borda vai deitada (60 graus)")
     x.set_defaults(f=cmd_provar)
 
     x = s.add_parser("tudo"); x.add_argument("foto"); x.add_argument("pasta")
     x.add_argument("--pedido", default=""); x.add_argument("--referencia", default="uma folha A4 (21 x 29,7 cm)")
-    x.add_argument("--modelo", default=m); x.add_argument("--motor", choices=["codex", "claude", "gemini", "openrouter"], default="codex"); x.add_argument("--esforco", choices=["low", "medium", "high", "xhigh", "max"], help="esforço de raciocínio (codex/claude; padrão do CLI)"); x.add_argument("-n", type=int, default=50)
+    x.add_argument("--modelo", default=m); x.add_argument("--motor", choices=["codex", "claude", "gemini", "openrouter"], default="codex"); x.add_argument("--esforco", choices=["low", "medium", "high", "xhigh", "max"], help="esforço de raciocínio (codex/claude; padrêo do CLI)"); x.add_argument("-n", type=int, default=50)
     x.add_argument("--largura", type=int, default=1280); x.add_argument("--altura", type=int, default=720)
     x.set_defaults(f=cmd_tudo)
 

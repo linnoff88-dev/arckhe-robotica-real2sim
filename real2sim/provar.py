@@ -1,8 +1,8 @@
-"""Provar uma ação na simulação antes de mandar para o robô real.
+"""Provar uma açêo na simulaçêo antes de mandar para o robô real.
 
 1. planejar(): um modelo de linguagem (Codex pela assinatura) lê a cena e um pedido em português
    ("arrume a mesa: tudo que rola vai para a bandeja") e devolve um plano em passos pegar->destino.
-2. provar(): o plano roda N vezes no gêmeo de simulação, cada vez com pequenas variações; só passa
+2. provar(): o plano roda N vezes no gêmeo de simulaçêo, cada vez com pequenas variações; só passa
    se a taxa de sucesso ficar acima do mínimo. O relatório diz qual passo falha e por quê.
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ PROMPT_PLANO = """Você controla um braço robótico com garra (abertura máxima
 Pedido do usuário: "{pedido}"
 
 Monte um plano de passos pegar->destino usando SOMENTE os nomes de objetos acima. O destino de
-cada passo precisa ser um objeto do tipo "recipiente". Não invente objetos; se o pedido for
+cada passo precisa ser um objeto do tipo "recipiente". Nêo invente objetos; se o pedido for
 impossível, devolva passos vazios e explique em "obs".
 Responda SOMENTE com JSON: {{"passos": [{{"pegar": "", "destino": ""}}], "obs": ""}}"""
 
@@ -51,7 +51,7 @@ def planejar(cena: dict, pedido: str, modelo: str | None = None, timeout: int = 
                         *args_esforco("codex"), "-o", str(saida), "-"], input=prompt, text=True, capture_output=True,
                        timeout=timeout, cwd=tmp)
         if not saida.exists():
-            raise RuntimeError("o Codex não devolveu o plano (confira `codex login`)")
+            raise RuntimeError("o Codex nêo devolveu o plano (confira `codex login`)")
         plano = extrair_json(saida.read_text(encoding="utf-8"))
     return _conferir_plano(cena, plano, pedido)
 
@@ -60,9 +60,9 @@ def _conferir_plano(cena: dict, plano: dict, pedido: str) -> dict:
     nomes = {o["nome"]: o for o in cena["objetos"]}
     for p in plano.get("passos", []):
         if p["pegar"] not in nomes or p["destino"] not in nomes:
-            raise ValueError(f"plano cita objeto que não existe: {p}")
+            raise ValueError(f"plano cita objeto que nêo existe: {p}")
         if nomes[p["destino"]]["tipo"] != "recipiente":
-            raise ValueError(f"destino não é recipiente: {p['destino']}")
+            raise ValueError(f"destino nêo é recipiente: {p['destino']}")
     plano["pedido"] = pedido
     return plano
 
@@ -79,7 +79,7 @@ def marcar_deitar(cena: dict, passos: list[dict]) -> list[dict]:
 
 
 def distribuir_vagas(cena: dict, passos: list[dict]) -> list[dict]:
-    """Objetos que vão para o mesmo recipiente ganham lugares diferentes ao longo do lado maior.
+    """Objetos que vêo para o mesmo recipiente ganham lugares diferentes ao longo do lado maior.
     Se algum vai deitado (ao longo de x), as vagas ficam lado a lado em y."""
     tam = {o["nome"]: o["tamanho"] for o in cena["objetos"]}
     por_destino: dict[str, list[dict]] = {}
@@ -138,7 +138,7 @@ def rodar_plano(cena: dict, passos: list[dict], rng: np.random.Generator | None,
 def provar(cena: dict, passos: list[dict], n: int = 20, minimo: float = 0.9, semente: int = 0,
            log=print, tamanho: float = 0.0, pior_caso: bool = False) -> dict:
     """tamanho > 0: a física roda com objetos de tamanho diferente do medido (as vagas continuam
-    calculadas sobre a medida), como acontece quando a visão erra a escala."""
+    calculadas sobre a medida), como acontece quando a visêo erra a escala."""
     rng = np.random.default_rng(semente)
     por_passo = [{"passo": p, "ok": 0, "falhas": {}} for p in passos]
     completos = 0

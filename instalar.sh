@@ -21,7 +21,7 @@ if [ ! -f vendor/menagerie/franka_emika_panda/panda.xml ]; then
   git -C vendor/menagerie sparse-checkout set franka_emika_panda
 fi
 
-# sem monitor (servidor, WSL): renderiza pela GPU com EGL; troque por osmesa se não houver GPU
+# sem monitor (servidor, WSL): renderiza pela GPU com EGL; troque por osmesa se nêo houver GPU
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
 .venv/bin/python -c "import mujoco; print('MuJoCo', mujoco.__version__, 'ok')"
 .venv/bin/python testes/rodar.py

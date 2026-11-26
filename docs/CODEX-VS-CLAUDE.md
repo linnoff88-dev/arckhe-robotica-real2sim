@@ -1,4 +1,4 @@
-# Codex × Claude × Gemini (ER 2 e Argon) na etapa de visão e plano (14/10/2026)
+# Codex × Claude × Gemini (ER 2 e Argon) na etapa de visêo e plano (14/10/2026)
 
 Mesma foto (`exemplos/mesa-foto/foto.jpg`), mesmo pedido, mesma prova na física. Motores:
 
@@ -6,7 +6,7 @@ Mesma foto (`exemplos/mesa-foto/foto.jpg`), mesmo pedido, mesma prova na física
 - **Claude** pela assinatura: `claude -p`, `claude-opus-5-5` (`INEMA_CLAUDE_TOPO`).
 - **Gemini Robotics-ER 2** pela Gemini API (`gemini-robotics-er-2-preview`), camada gratuita. Teste autorizado pelo dono.
 - **Gemini 4 Argon** pela **OpenRouter** (`google/gemini-4-argon`, `--motor openrouter`), teste autorizado pelo
-  dono. Pela Gemini API direta não rodou: a chave estava na camada gratuita, onde o Argon tem cota zero
+  dono. Pela Gemini API direta nêo rodou: a chave estava na camada gratuita, onde o Argon tem cota zero
   (`429 RESOURCE_EXHAUSTED`, `limit: 0, model: gemini-4-argon`).
 
 ```bash
@@ -49,7 +49,7 @@ Números brutos em [`resultados/comparativo-motores.json`](../resultados/compara
 
 | Motor | Custo | Tokens |
 |---|---|---|
-| Codex (`gpt-6-luna`) | 0 a mais (assinatura) | foto: 26.760 entrada + 279 saída; plano: 24.741 + 100 (a maior parte da entrada são instruções do próprio Codex) |
+| Codex (`gpt-6-luna`) | 0 a mais (assinatura) | foto: 26.760 entrada + 279 saída; plano: 24.741 + 100 (a maior parte da entrada sêo instruções do próprio Codex) |
 | Claude (`claude-opus-5-5`) | 0 a mais (assinatura) | foto: 174.040 entrada (111.596 lidos do cache) + 3.928 saída; plano: 116.476 (20.936 do cache) + 662 (a entrada inclui as instruções do Claude Code) |
 | Robotics-ER 2 | **US$ 0** (camada gratuita) | foto: 1.600 entrada (1.080 da imagem) + 433 resposta + 1.538 de raciocínio; plano: 377 + 70 + 1.145 |
 | Argon via OpenRouter (**medido**) | **US$ 0,0101** por foto + plano (foto US$ 0,0086; plano US$ 0,0015) | foto: 1.614 entrada + 542 saída; plano: 389 + 72 (sem raciocínio contado à parte) |
@@ -58,14 +58,14 @@ Números brutos em [`resultados/comparativo-motores.json`](../resultados/compara
 
 - **A cena mais generosa aprova plano que o mundo real reprovaria.** O Codex passou com uma bandeja
   50% maior e mais funda que a real. Nas cenas fiéis do Claude e do ER, a mesma tarefa fica em 80%.
-  (Revisto em 15/10: o plano do Codex também passa 20/20 na cena do Claude, então a ordem dos passos
+  (Revisto em 15/10: o plano do Codex também passa 20/20 na cena do Claude, entêo a ordem dos passos
   pesa tanto quanto a bandeja; na menor bandeja, a do Argon, cai para 2/20. Ver [ERRO-DE-MEDIDA.md](ERRO-DE-MEDIDA.md).)
 - **O Argon foi o único com cena fiel e plano aprovado** (100% com vagas), o mais rápido (7 s) e
-  custou US$ 0,01. Uma rodada só: a diferença para o 80% pode estar na variação, não no modelo.
-- O modelo do Google **feito para robótica** (ER 2) mediu tão bem quanto o Claude, na metade do tempo
+  custou US$ 0,01. Uma rodada só: a diferença para o 80% pode estar na variaçêo, nêo no modelo.
+- O modelo do Google **feito para robótica** (ER 2) mediu têo bem quanto o Claude, na metade do tempo
   e de graça na camada gratuita.
-- A prova na simulação pegou um problema físico diferente em cada cena. É por isso que ela existe.
-- Próxima correção possível (não feita): deitar a lata antes de soltar, ou escolher a vaga pelo
+- A prova na simulaçêo pegou um problema físico diferente em cada cena. É por isso que ela existe.
+- Próxima correçêo possível (nêo feita): deitar a lata antes de soltar, ou escolher a vaga pelo
   tamanho de cada objeto.
 
 Arquivos: `resultados/mesa-foto/claude/`, `resultados/mesa-foto/gemini-robotics-er-2-preview/` e
@@ -83,7 +83,7 @@ Rodar a mesma foto e o mesmo pedido em mais dois modelos, **pela assinatura**, c
 
 - **GPT-6.1 Sol** (`gpt-6.1-sol`), via `codex exec -m gpt-6.1-sol` (incluído em 15/10).
 
-**Feito em 15/10:** opção `--esforco low|medium|high|xhigh|max` no `r2s.py foto/planejar/tudo`
+**Feito em 15/10:** opçêo `--esforco low|medium|high|xhigh|max` no `r2s.py foto/planejar/tudo`
 (Codex e Claude), e o primeiro teste com o mesmo `gpt-6-luna` em esforço médio × alto, 3 rodadas cada
 ([ERRO-DE-MEDIDA.md](ERRO-DE-MEDIDA.md#o-esforço-de-raciocínio-muda-a-medida-15102026)). O médio
 infla tudo 1,6×; o alto acerta o tamanho, mas espreme as distâncias. Para os modelos novos, medir o

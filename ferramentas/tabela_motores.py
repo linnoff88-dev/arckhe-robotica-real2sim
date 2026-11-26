@@ -13,7 +13,7 @@ T = {
             cols=["Modelo", "Via", "Cubo–bandeja<br><small>real 45–55 cm</small>", "Tempo", "Tokens<br><small>entrada / saída</small>",
                   "Custo", "Prova do plano<br><small>com vagas</small>"],
             assin="assinatura", gratis="grátis", ok="aprovado", no="reprovado",
-            nota="Tokens = foto + plano. Codex e Claude contam as instruções do próprio CLI. Na saída do ER entra o raciocínio. Simulação: MuJoCo local, custo zero."),
+            nota="Tokens = foto + plano. Codex e Claude contam as instruções do próprio CLI. Na saída do ER entra o raciocínio. Simulaçêo: MuJoCo local, custo zero."),
  "en": dict(titulo="Same photo, four models", sub="photo → MuJoCo scene → plan → 20 physics trials · 2026-10-14",
             cols=["Model", "Access", "Cube–tray<br><small>real 45–55 cm</small>", "Time", "Tokens<br><small>input / output</small>",
                   "Cost", "Plan proof<br><small>with slots</small>"],

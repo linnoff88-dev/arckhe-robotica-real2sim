@@ -14,6 +14,6 @@
  "tempo_exportar_s": 69.5,
  "tamanho_episodios_mb": 51,
  "tamanho_dataset_mb": 9.7,
- "conferencia": "LeRobotDataset abre de volta; imagem decodificada difere da original 2,3/255 em média (compressão do vídeo); estado idêntico",
+ "conferencia": "LeRobotDataset abre de volta; imagem decodificada difere da original 2,3/255 em média (compressêo do vídeo); estado idêntico",
  "maquina": "spark-922b (ARM64), torch CPU"
 }

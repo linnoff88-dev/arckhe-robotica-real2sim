@@ -1,4 +1,4 @@
-"""cena.json -> modelo MuJoCo (gêmeo de simulação da mesa).
+"""cena.json -> modelo MuJoCo (gêmeo de simulaçêo da mesa).
 
 A cena descreve a mesa e os objetos em metros, no referencial do robô:
 x para frente (longe da base), y para a esquerda, z para cima, origem na base do braço
@@ -55,7 +55,7 @@ def validar_cena(cena: dict) -> None:
     t = cena.get("tarefa", {})
     for chave in ("pegar", "destino"):
         if t.get(chave) and t[chave] not in nomes:
-            raise ValueError(f"tarefa.{chave} = {t[chave]} não existe na cena")
+            raise ValueError(f"tarefa.{chave} = {t[chave]} nêo existe na cena")
 
 
 def montar_spec(cena: dict) -> mujoco.MjSpec:
@@ -137,7 +137,7 @@ def adicionar_objeto(spec, mundo, o: dict) -> None:
     b = mundo.add_body(name=o["nome"], pos=[x, y, z + 0.001], quat=quat_yaw(yaw))
     b.add_freejoint(name=o["nome"] + "_livre")
     if tipo == "cilindro":
-        # colisão como prisma de 24 lados (malha convexa): o contato cilindro x caixa do MuJoCo
+        # colisêo como prisma de 24 lados (malha convexa): o contato cilindro x caixa do MuJoCo
         # devolvia a normal na vertical e os dedos atravessavam a lata; o visual segue cilindro
         nome_malha = o["nome"] + "_prisma"
         spec.add_mesh(name=nome_malha, uservert=_prisma(tam[0] / 2, tam[1] / 2, 24))

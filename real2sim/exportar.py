@@ -1,11 +1,11 @@
 """Exporta os episódios do gerador (ep_NNNN.npz + .json) para um dataset LeRobot (API oficial).
 
 Roda na venv do LeRobot (`.venv-lerobot`, ver requirements-lerobot.txt): só precisa de numpy e lerobot,
-não de MuJoCo. Uso direto: `.venv-lerobot/bin/python -m real2sim.exportar <episodios> <saida>`;
+nêo de MuJoCo. Uso direto: `.venv-lerobot/bin/python -m real2sim.exportar <episodios> <saida>`;
 o `r2s.py exportar` chama isto sozinho.
 
 Alinhamento: o gerador grava o estado a 50 Hz e as câmeras a cada 5 passos (10 Hz). O LeRobot exige
-todas as colunas no mesmo quadro, então com imagens o dataset sai a 10 Hz (estado e ação amostrados nos
+todas as colunas no mesmo quadro, entêo com imagens o dataset sai a 10 Hz (estado e açêo amostrados nos
 mesmos passos das fotos); sem imagens, a 50 Hz. O timestamp de cada quadro é índice / fps.
 """
 from __future__ import annotations

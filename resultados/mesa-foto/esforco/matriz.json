@@ -29,7 +29,7 @@
    },
    "bola_tenis": {
     "objeto caiu fora do destino": 17,
-    "não desceu até o objeto (erro 4.5 cm)": 1
+    "nêo desceu até o objeto (erro 4.5 cm)": 1
    }
   }
  },
@@ -46,7 +46,7 @@
    },
    "bola_tenis": {
     "objeto caiu fora do destino": 15,
-    "não alcançou a posição acima do objeto": 1
+    "nêo alcançou a posiçêo acima do objeto": 1
    }
   }
  },
@@ -59,7 +59,7 @@
   "aprovado": false,
   "falhas": {
    "bola_tenis": {
-    "não desceu até o objeto (erro 5.0 cm)": 1
+    "nêo desceu até o objeto (erro 5.0 cm)": 1
    },
    "lata_azul": {
     "o objeto escorregou ao subir": 3
@@ -75,7 +75,7 @@
   "aprovado": false,
   "falhas": {
    "bola_tenis": {
-    "não desceu até o objeto (erro 3.5 cm)": 1
+    "nêo desceu até o objeto (erro 3.5 cm)": 1
    },
    "lata_azul": {
     "objeto caiu fora do destino": 3,
@@ -92,7 +92,7 @@
   "aprovado": false,
   "falhas": {
    "bola_tenis": {
-    "não alcançou a posição acima do objeto": 1
+    "nêo alcançou a posiçêo acima do objeto": 1
    },
    "lata_azul": {
     "objeto caiu fora do destino": 16,
@@ -118,8 +118,8 @@
   "aprovado": false,
   "falhas": {
    "bola_tenis": {
-    "não alcançou a posição acima do objeto": 1,
-    "não desceu até o objeto (erro 4.1 cm)": 1,
+    "nêo alcançou a posiçêo acima do objeto": 1,
+    "nêo desceu até o objeto (erro 4.1 cm)": 1,
     "a garra fechou sem segurar o objeto": 1
    }
   }
@@ -155,7 +155,7 @@
   "aprovado": false,
   "falhas": {
    "bola_tenis": {
-    "não desceu até o objeto (erro 3.3 cm)": 1,
+    "nêo desceu até o objeto (erro 3.3 cm)": 1,
     "a garra fechou sem segurar o objeto": 1,
     "objeto caiu fora do destino": 2
    },
@@ -209,7 +209,7 @@
    },
    "bola_tenis": {
     "objeto caiu fora do destino": 16,
-    "não desceu até o objeto (erro 2.8 cm)": 1
+    "nêo desceu até o objeto (erro 2.8 cm)": 1
    }
   }
  },
@@ -223,7 +223,7 @@
   "falhas": {
    "bola_tenis": {
     "objeto caiu fora do destino": 18,
-    "não alcançou a posição acima do objeto": 2
+    "nêo alcançou a posiçêo acima do objeto": 2
    }
   }
  },
@@ -236,7 +236,7 @@
   "aprovado": true,
   "falhas": {
    "bola_tenis": {
-    "não desceu até o objeto (erro 7.7 cm)": 1
+    "nêo desceu até o objeto (erro 7.7 cm)": 1
    },
    "lata_azul": {
     "perdeu o objeto no transporte": 1
@@ -252,7 +252,7 @@
   "aprovado": false,
   "falhas": {
    "bola_tenis": {
-    "não desceu até o objeto (erro 2.8 cm)": 1
+    "nêo desceu até o objeto (erro 2.8 cm)": 1
    },
    "lata_azul": {
     "objeto caiu fora do destino": 8,
@@ -269,7 +269,7 @@
   "aprovado": false,
   "falhas": {
    "bola_tenis": {
-    "não alcançou a posição acima do objeto": 1
+    "nêo alcançou a posiçêo acima do objeto": 1
    },
    "lata_azul": {
     "objeto caiu fora do destino": 18,
@@ -414,7 +414,7 @@
   "falhas": {
    "lata_azul": {
     "objeto caiu fora do destino": 12,
-    "não alcançou a posição acima do objeto": 1
+    "nêo alcançou a posiçêo acima do objeto": 1
    }
   }
  },

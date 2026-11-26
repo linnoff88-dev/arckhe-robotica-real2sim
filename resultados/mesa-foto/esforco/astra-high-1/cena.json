@@ -74,5 +74,5 @@
   "destino": "bandeja_cinza",
   "descricao": "Colocar a bola de tênis e depois a lata azul na bandeja."
  },
- "confianca": "Dimensões aproximadas pela folha A4 em paisagem. As bordas da mesa não aparecem: tamanho da mesa é hipotético, e as posições assumem a origem no centro da borda inferior da imagem. Alturas, giros e massas são estimados; a massa da lata pressupõe que esteja cheia. O campo pegar indica o primeiro objeto da sequência."
+ "confianca": "Dimensões aproximadas pela folha A4 em paisagem. As bordas da mesa nêo aparecem: tamanho da mesa é hipotético, e as posições assumem a origem no centro da borda inferior da imagem. Alturas, giros e massas sêo estimados; a massa da lata pressupõe que esteja cheia. O campo pegar indica o primeiro objeto da sequência."
 }

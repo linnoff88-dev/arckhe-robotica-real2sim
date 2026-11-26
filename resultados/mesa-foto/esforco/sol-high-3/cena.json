@@ -74,5 +74,5 @@
   "destino": "bandeja_cinza",
   "descricao": "Colocar a bola verde e a lata azul na bandeja."
  },
- "confianca": "Escala aproximada pela folha A4 em paisagem. As bordas da mesa não aparecem; dimensões e origem são hipóteses, com a borda próxima assumida no limite inferior da imagem. Posições, alturas, giros e massas são estimados; a massa da lata depende do conteúdo. O campo pegar indica o primeiro objeto; a tarefa inclui também a lata."
+ "confianca": "Escala aproximada pela folha A4 em paisagem. As bordas da mesa nêo aparecem; dimensões e origem sêo hipóteses, com a borda próxima assumida no limite inferior da imagem. Posições, alturas, giros e massas sêo estimados; a massa da lata depende do conteúdo. O campo pegar indica o primeiro objeto; a tarefa inclui também a lata."
 }

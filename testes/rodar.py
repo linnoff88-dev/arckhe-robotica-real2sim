@@ -64,7 +64,7 @@ def _():
         assert "tcp" in xml
 
 
-@caso("resposta do modelo de visão -> referencial do robô (cm -> m, dentro do alcance)")
+@caso("resposta do modelo de visêo -> referencial do robô (cm -> m, dentro do alcance)")
 def _():
     bruta = extrair_json('lixo antes {"mesa":{"largura_cm":120,"profundidade_cm":80,"cor":"bege"},'
                          '"objetos":[{"nome":"cubo","tipo":"caixa","tamanho":[5,5,5],"pos_cm":[10,0],'
@@ -74,11 +74,11 @@ def _():
     cena, avisos = para_referencial_do_robo(bruta)
     validar_cena(cena)
     assert cena["objetos"][0]["tamanho"] == [0.05, 0.05, 0.05]
-    assert cena["objetos"][0]["pos"][0] >= 0.3, "não empurrou o objeto da borda para o alcance"
+    assert cena["objetos"][0]["pos"][0] >= 0.3, "nêo empurrou o objeto da borda para o alcance"
     assert any("empurrada" in a for a in avisos)
 
 
-@caso("tarefa com dois objetos no 'pegar' vira aviso, não derruba a cena")
+@caso("tarefa com dois objetos no 'pegar' vira aviso, nêo derruba a cena")
 def _():
     bruta = {"objetos": [{"nome": "bola", "tipo": "esfera", "tamanho": [6], "pos_cm": [40, 0]},
                          {"nome": "bandeja", "tipo": "recipiente", "tamanho": [20, 20, 4], "pos_cm": [40, -25]}],
@@ -100,7 +100,7 @@ def _():
             assert r["planos_completos"] >= 4, f"{o['nome']}: {r['planos_completos']}/5"
 
 
-@caso("episódios gravam série temporal e anotação em 4 níveis")
+@caso("episódios gravam série temporal e anotaçêo em 4 níveis")
 def _():
     with tempfile.TemporaryDirectory() as tmp:
         r = gerar(TESTE, tmp, 3, semente=1, imagens=True, log=lambda *a: None)
@@ -122,7 +122,7 @@ def _():
     assert passos[0]["vaga"] != passos[1]["vaga"]
 
 
-@caso("a prova na simulação separa o plano ruim do bom (sem vagas < com vagas)")
+@caso("a prova na simulaçêo separa o plano ruim do bom (sem vagas < com vagas)")
 def _():
     passos = [{"pegar": "lata_azul", "destino": "bandeja_cinza"},
               {"pegar": "bola_tenis", "destino": "bandeja_cinza"}]
@@ -143,7 +143,7 @@ def _():
     assert all(r["sucesso"] for r in res), res
 
 
-@caso("erro de medida: pior caso encolhe o recipiente 15% e não passa da garra")
+@caso("erro de medida: pior caso encolhe o recipiente 15% e nêo passa da garra")
 def _():
     from real2sim.episodios import variar
     c = variar(FOTO, np.random.default_rng(0), tamanho=0.15, pior_caso=True)

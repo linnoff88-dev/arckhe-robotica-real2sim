@@ -27,7 +27,7 @@ MODOS = {"medida": (0.0, False), "tamanho ±15%": (0.15, False), "pior caso": (0
 
 
 def um(args):
-    cena_nome, caminho, plano_nome, modo, deitar = args  # tudo vai junto: o filho não vê globais trocados
+    cena_nome, caminho, plano_nome, modo, deitar = args  # tudo vai junto: o filho nêo vê globais trocados
     cena = carregar_cena(caminho)
     nome = {o["tipo"]: o["nome"] for o in cena["objetos"]}
     passos = [{"pegar": nome[t], "destino": nome["recipiente"]} for t in PLANOS[plano_nome]]
@@ -41,7 +41,7 @@ def um(args):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    deitar = "--deitar" in args  # lata alta vai deitada (R2S_INCLINAR = graus, padrão 60)
+    deitar = "--deitar" in args  # lata alta vai deitada (R2S_INCLINAR = graus, padrêo 60)
     args = [a for a in args if a != "--deitar"]
     if "--saida" in args:
         i = args.index("--saida"); SAIDA = Path(args[i + 1]); del args[i:i + 2]

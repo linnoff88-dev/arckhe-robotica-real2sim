@@ -190,7 +190,7 @@
     "objeto caiu fora do destino": 11
    },
    "bola_verde": {
-    "não alcançou a posição acima do objeto": 1
+    "nêo alcançou a posiçêo acima do objeto": 1
    }
   }
  },
@@ -255,7 +255,7 @@
    },
    "bola_verde": {
     "objeto caiu fora do destino": 7,
-    "não alcançou a posição acima do objeto": 1
+    "nêo alcançou a posiçêo acima do objeto": 1
    }
   }
  },
@@ -272,8 +272,8 @@
    },
    "bola_verde": {
     "objeto caiu fora do destino": 16,
-    "não alcançou a posição acima do objeto": 3,
-    "não desceu até o objeto (erro 1.4 cm)": 1
+    "nêo alcançou a posiçêo acima do objeto": 3,
+    "nêo desceu até o objeto (erro 1.4 cm)": 1
    }
   }
  },
@@ -313,7 +313,7 @@
   "aprovado": false,
   "falhas": {
    "bola_verde": {
-    "não desceu até o objeto (erro 3.7 cm)": 1
+    "nêo desceu até o objeto (erro 3.7 cm)": 1
    },
    "lata_azul": {
     "objeto caiu fora do destino": 19

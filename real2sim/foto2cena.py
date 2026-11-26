@@ -1,13 +1,13 @@
-"""Foto de uma mesa -> cena.json calibrada, usando um modelo de visão.
+"""Foto de uma mesa -> cena.json calibrada, usando um modelo de visêo.
 
-Motores (os dois pela assinatura, sem API): Codex CLI (`codex exec -i foto`, padrão) ou
+Motores (os dois pela assinatura, sem API): Codex CLI (`codex exec -i foto`, padrêo) ou
 Claude Code (`claude -p`, a foto lida pela ferramenta Read) com `motor="claude"`. O modelo devolve objetos com tipo,
-tamanho e posição em centímetros; a calibração vem de um objeto de tamanho conhecido na foto
-(folha A4 = 21 x 29,7 cm, por padrão). Depois o script converte para o referencial do braço,
+tamanho e posiçêo em centímetros; a calibraçêo vem de um objeto de tamanho conhecido na foto
+(folha A4 = 21 x 29,7 cm, por padrêo). Depois o script converte para o referencial do braço,
 que fica no meio da borda da mesa mais próxima da câmera.
 
-Sem Codex? Escreva a cena à mão (exemplos/mesa-teste/cena.json) ou cole o PROMPT abaixo em
-qualquer chat com visão e salve a resposta como JSON.
+Sem Codex? Escreva a cena à mêo (exemplos/mesa-teste/cena.json) ou cole o PROMPT abaixo em
+qualquer chat com visêo e salve a resposta como JSON.
 """
 from __future__ import annotations
 
@@ -20,11 +20,11 @@ from pathlib import Path
 
 from .cena2mjcf import validar_cena
 
-PROMPT = """Você está montando o GÊMEO DE SIMULAÇÃO (MuJoCo) da mesa desta foto para um braço robótico.
+PROMPT = """Você está montando o GÊMEO DE SIMULAÇêO (MuJoCo) da mesa desta foto para um braço robótico.
 
 Referência de escala: {referencia}. Use-a para estimar os tamanhos reais.
 Referencial: origem no MEIO da borda da mesa mais próxima da câmera; x em cm para frente (para
-longe da câmera), y em cm para a ESQUERDA de quem tira a foto. Posição = centro da base do objeto.
+longe da câmera), y em cm para a ESQUERDA de quem tira a foto. Posiçêo = centro da base do objeto.
 
 Para cada objeto que um braço com garra de 8 cm de abertura poderia mover, e para recipientes
 (bandeja, caixa aberta, cesto), devolva:
@@ -48,7 +48,7 @@ Responda SOMENTE com JSON válido, sem comentários, neste formato:
 ALCANCE_MIN, ALCANCE_MAX = 0.30, 0.75
 
 
-ESFORCO: str | None = None  # esforço de raciocínio (low/medium/high/xhigh); None = padrão do CLI
+ESFORCO: str | None = None  # esforço de raciocínio (low/medium/high/xhigh); None = padrêo do CLI
 
 
 def args_esforco(motor: str) -> list[str]:
@@ -64,7 +64,7 @@ def perguntar_codex(foto: Path, prompt: str, modelo: str = "gpt-6-luna", timeout
                *args_esforco("codex"), "-i", str(foto), "-o", str(saida), "-"]
         subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout, cwd=tmp)
         if not saida.exists():
-            raise RuntimeError("o Codex não devolveu resposta (confira `codex login`)")
+            raise RuntimeError("o Codex nêo devolveu resposta (confira `codex login`)")
         return saida.read_text(encoding="utf-8")
 
 
@@ -90,7 +90,7 @@ def perguntar_claude(prompt: str, foto: Path | None = None, modelo: str | None =
                "--output-format", "text", *args_esforco("claude")]
         r = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout, cwd=tmp)
         if r.returncode != 0 or not r.stdout.strip():
-            raise RuntimeError(f"o Claude não respondeu (confira `claude` logado): {r.stderr[-300:]}")
+            raise RuntimeError(f"o Claude nêo respondeu (confira `claude` logado): {r.stderr[-300:]}")
         return r.stdout
 
 
@@ -99,13 +99,13 @@ ULTIMO_USO: dict = {}  # tokens da última chamada ao Gemini (para medir custo)
 
 def perguntar_gemini(prompt: str, foto: Path | None = None, modelo: str = "gemini-4-argon",
                      timeout: int = 600) -> str:
-    """Gemini API (PAGA, só com autorização do dono). Chave na variável de ambiente GEMINI_API_KEY."""
+    """Gemini API (PAGA, só com autorizaçêo do dono). Chave na variável de ambiente GEMINI_API_KEY."""
     import base64
     import os
     import urllib.request
     chave = os.environ.get("GEMINI_API_KEY")
     if not chave:
-        raise RuntimeError("defina GEMINI_API_KEY (Gemini API é paga; o padrão do projeto é o Codex)")
+        raise RuntimeError("defina GEMINI_API_KEY (Gemini API é paga; o padrêo do projeto é o Codex)")
     partes = [{"text": prompt}]
     if foto is not None:
         tipo = "image/png" if foto.suffix.lower() == ".png" else "image/jpeg"
@@ -122,13 +122,13 @@ def perguntar_gemini(prompt: str, foto: Path | None = None, modelo: str = "gemin
 
 def perguntar_openrouter(prompt: str, foto: Path | None = None, modelo: str = "google/gemini-4-argon",
                          timeout: int = 600) -> str:
-    """OpenRouter (PAGA, só com autorização do dono). Chave na variável de ambiente OPENROUTER_API_KEY."""
+    """OpenRouter (PAGA, só com autorizaçêo do dono). Chave na variável de ambiente OPENROUTER_API_KEY."""
     import base64
     import os
     import urllib.request
     chave = os.environ.get("OPENROUTER_API_KEY")
     if not chave:
-        raise RuntimeError("defina OPENROUTER_API_KEY (OpenRouter é paga; o padrão do projeto é o Codex)")
+        raise RuntimeError("defina OPENROUTER_API_KEY (OpenRouter é paga; o padrêo do projeto é o Codex)")
     conteudo = [{"type": "text", "text": prompt}]
     if foto is not None:
         tipo = "image/png" if foto.suffix.lower() == ".png" else "image/jpeg"
@@ -191,12 +191,12 @@ def para_referencial_do_robo(bruta: dict) -> tuple[dict, list[str]]:
         o["pos"] = [round(o["pos"][0], 3), round(o["pos"][1], 3)]
         if o["tipo"] != "recipiente" and min(o["tamanho"][:2] if o["tipo"] == "caixa" else o["tamanho"][:1]) > 0.075:
             avisos.append(f"{o['nome']}: mais largo que a garra (8 cm); só pode ser empurrado")
-    # a tarefa é só sugestão: "pegar": "lata_azul, bola_tenis" (dois objetos) não derruba a cena
+    # a tarefa é só sugestêo: "pegar": "lata_azul, bola_tenis" (dois objetos) nêo derruba a cena
     tarefa = dict(bruta.get("tarefa") or {})
     nomes = {o["nome"] for o in objs}
     for chave in ("pegar", "destino"):
         if tarefa.get(chave) and tarefa[chave] not in nomes:
-            avisos.append(f"tarefa.{chave} = {tarefa[chave]!r} não é um objeto da cena: descartado")
+            avisos.append(f"tarefa.{chave} = {tarefa[chave]!r} nêo é um objeto da cena: descartado")
             tarefa.pop(chave)
     bruta = {**bruta, "tarefa": tarefa}
     mesa = bruta.get("mesa", {})
@@ -222,7 +222,7 @@ def foto_para_cena(foto: str | Path, referencia: str = "uma folha A4 (21 x 29,7 
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
-        sys.exit("uso: python3 -m real2sim.foto2cena foto.jpg cena.json [\"instrução\"]")
+        sys.exit("uso: python3 -m real2sim.foto2cena foto.jpg cena.json [\"instruçêo\"]")
     cena, avisos, _ = foto_para_cena(sys.argv[1], instrucao=sys.argv[3] if len(sys.argv) > 3 else "")
     Path(sys.argv[2]).write_text(json.dumps(cena, ensure_ascii=False, indent=1), encoding="utf-8")
     for a in avisos:

@@ -91,7 +91,7 @@
   "aprovado": false,
   "falhas": {
    "bola_tenis": {
-    "não alcançou a posição acima do objeto": 1,
+    "nêo alcançou a posiçêo acima do objeto": 1,
     "objeto caiu fora do destino": 3
    }
   }

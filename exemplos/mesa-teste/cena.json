@@ -1,5 +1,5 @@
 {
-  "fonte": "escrita à mão para testar o motor",
+  "fonte": "escrita à mêo para testar o motor",
   "mesa": {"largura": 1.2, "profundidade": 0.8, "centro_x": 0.5, "cor": "bege"},
   "objetos": [
     {"nome": "cubo_vermelho", "tipo": "caixa", "tamanho": [0.05, 0.05, 0.05], "pos": [0.5, 0.18], "cor": "vermelho", "massa": 0.08},

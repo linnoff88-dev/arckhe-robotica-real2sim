@@ -74,5 +74,5 @@
   "destino": "bandeja_cinza",
   "descricao": "Pegar a bola de tênis e colocar dentro da bandeja cinza (a lata azul, também redonda, vai em seguida)"
  },
- "confianca": "Borda da mesa mais próxima não aparece na foto: a origem foi colocada na borda inferior da imagem, então todos os x podem ter deslocamento de alguns cm. Tamanho da mesa é chute (ela sai do enquadramento). Dimensões da bandeja (14x16x4) e altura do cubo (5-5,5 cm) estimadas pela perspectiva da folha A4; lata e bola assumidas com medidas padrão (330 ml e bola de tênis). Massa da lata assume lata cheia. Sinal do yaw: positivo = giro anti-horário visto de cima."
+ "confianca": "Borda da mesa mais próxima nêo aparece na foto: a origem foi colocada na borda inferior da imagem, entêo todos os x podem ter deslocamento de alguns cm. Tamanho da mesa é chute (ela sai do enquadramento). Dimensões da bandeja (14x16x4) e altura do cubo (5-5,5 cm) estimadas pela perspectiva da folha A4; lata e bola assumidas com medidas padrêo (330 ml e bola de tênis). Massa da lata assume lata cheia. Sinal do yaw: positivo = giro anti-horário visto de cima."
 }

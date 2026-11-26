@@ -9,7 +9,7 @@
    "destino": "bandeja_cinza"
   }
  ],
- "obs": "A lata e a bola são redondas e cabem na garra, cuja abertura máxima é 8 cm. A bandeja é o recipiente disponível.",
+ "obs": "A lata e a bola sêo redondas e cabem na garra, cuja abertura máxima é 8 cm. A bandeja é o recipiente disponível.",
  "pedido": "arrume a mesa: tudo que é redondo vai para a bandeja",
  "motor": "codex"
 }

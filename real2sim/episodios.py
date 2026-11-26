@@ -1,11 +1,11 @@
-"""Uma cena -> muitos episódios de treino (randomização de domínio).
+"""Uma cena -> muitos episódios de treino (randomizaçêo de domínio).
 
-Cada episódio sorteia pequenas variações (posição, giro, massa, atrito dos objetos), roda o
+Cada episódio sorteia pequenas variações (posiçêo, giro, massa, atrito dos objetos), roda o
 gerador em malha fechada e grava:
-  ep_NNNN.npz   série temporal a 50 Hz: juntas, comando, garra, posição do TCP e do objeto, fase
+  ep_NNNN.npz   série temporal a 50 Hz: juntas, comando, garra, posiçêo do TCP e do objeto, fase
                 (+ imagens 128x128 das câmeras 'cima' e 'pulso' a 10 Hz com --imagens)
-  ep_NNNN.json  anotação hierárquica em 4 níveis (objetivo > subtarefa > primitiva > eventos) e
-                selo de qualidade (o episódio que falhou fica marcado e não entra no treino)
+  ep_NNNN.json  anotaçêo hierárquica em 4 níveis (objetivo > subtarefa > primitiva > eventos) e
+                selo de qualidade (o episódio que falhou fica marcado e nêo entra no treino)
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def variar_tamanho(o: dict, fator: float) -> None:
 
 def variar(cena: dict, rng: np.random.Generator, forca: float = 1.0, tamanho: float = 0.0,
            pior_caso: bool = False) -> dict:
-    """tamanho: erro de medida da visão (0,15 = 15%). O recipiente sai de 0 a 15% menor e mais raso,
+    """tamanho: erro de medida da visêo (0,15 = 15%). O recipiente sai de 0 a 15% menor e mais raso,
     os objetos ±7,5%. pior_caso: recipiente 15% menor e objetos 7,5% maiores, sempre."""
     c = copy.deepcopy(cena)
     for o in c["objetos"]:
@@ -106,7 +106,7 @@ def rodar_episodio(cena: dict, saida: Path, idx: int, rng: np.random.Generator,
 
 
 def anotar(cena: dict, res, t0: float) -> dict:
-    """Anotação 'em retrospecto': como o motor sabe o que fez, rotula cada trecho do episódio."""
+    """Anotaçêo 'em retrospecto': como o motor sabe o que fez, rotula cada trecho do episódio."""
     subtarefas = []
     for f in res.fases:
         if f.fim <= 0:

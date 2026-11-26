@@ -74,5 +74,5 @@
   "destino": "bandeja_cinza",
   "descricao": "Pegar o cubo vermelho à esquerda e colocá-lo dentro da bandeja cinza à direita."
  },
- "confianca": "A distância da borda da mesa até a folha não aparece na foto (estimei uns 8 cm), então todos os valores de x podem ter erro de ±5 cm. Os objetos estão atrás da folha, e a profundidade deles foi extrapolada com perspectiva, sem nenhuma referência direta. O tamanho real da mesa não aparece porque as bordas estão fora do quadro. O yaw do cubo e da bandeja é aproximado (±10°). As massas assumem cubo de madeira e lata cheia. O cubo de ~7 cm fica perto do limite da garra de 8 cm."
+ "confianca": "A distância da borda da mesa até a folha nêo aparece na foto (estimei uns 8 cm), entêo todos os valores de x podem ter erro de ±5 cm. Os objetos estêo atrás da folha, e a profundidade deles foi extrapolada com perspectiva, sem nenhuma referência direta. O tamanho real da mesa nêo aparece porque as bordas estêo fora do quadro. O yaw do cubo e da bandeja é aproximado (±10°). As massas assumem cubo de madeira e lata cheia. O cubo de ~7 cm fica perto do limite da garra de 8 cm."
 }
