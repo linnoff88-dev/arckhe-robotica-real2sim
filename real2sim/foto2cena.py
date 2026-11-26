@@ -69,11 +69,11 @@ def perguntar_codex(foto: Path, prompt: str, modelo: str = "gpt-6-luna", timeout
 
 
 def modelo_claude() -> str:
-    """Modelo Claude da fonte única do ecossistema (~/.config/inema/modelos.env), se existir."""
-    env = Path.home() / ".config/inema/modelos.env"
+    """Modelo Claude da fonte única do ecossistema (~/.config/ARCKHÉ/modelos.env), se existir."""
+    env = Path.home() / ".config/ARCKHÉ/modelos.env"
     if env.exists():
         for linha in env.read_text(encoding="utf-8").splitlines():
-            if linha.startswith("INEMA_CLAUDE_TOPO="):
+            if linha.startswith("ARCKHÉ_CLAUDE_TOPO="):
                 return linha.split("=", 1)[1].strip()
     return "claude-opus-5-5"
 

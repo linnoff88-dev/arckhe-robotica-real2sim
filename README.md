@@ -6,14 +6,14 @@
 </div>
 
 
-[![robotica-real2sim](guia/assets/banner.jpg)](https://inematds.github.io/robotica-real2sim/guia/)
+[![robotica-real2sim](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **De uma foto da mesa a um gêÂªmeo de simulaêÂ§êÂ£o, a dados de treino rotulados e êÂ  prova do plano
 antes de o robêÂ´ real se mexer.** RêÂ©plica aberta e local da ideia "Real2Sim" que o Google mostrou na
 parte de robêÂ³tica do Gemini 4 Argon (13/10/2026), feita com MuJoCo, o braêÂ§o Franka Panda do MuJoCo
 Menagerie e o Codex pela assinatura no lugar do Argon.
 
-ê°Å¸â¡Â§ê°Å¸â¡Â· PortuguêÂªs êÂ· [ê°Å¸â¡Âºê°Å¸â¡Â¸ English](README.en.md) êÂ· [ê°Å¸â¡Âªê°Å¸â¡Â¸ EspaêÂ±ol](README.es.md) êÂ· [Guia ilustrado](https://inematds.github.io/robotica-real2sim/guia/)
+ê°Å¸â¡Â§ê°Å¸â¡Â· PortuguêÂªs êÂ· [ê°Å¸â¡Âºê°Å¸â¡Â¸ English](README.en.md) êÂ· [ê°Å¸â¡Âªê°Å¸â¡Â¸ EspaêÂ±ol](README.es.md) êÂ· [Guia ilustrado](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 ## O que êÂ©
 
@@ -73,12 +73,12 @@ Arquivos: [resultados/](resultados/) (resumos, plano, provas e os 100 episêÂ
 
 **Aprendizado prêÂ¡tico:** (1) rode a visêÂ£o 3 vezes, porque discordêÂ¢ncia grande quer dizer medida ruim; (2) leia os avisos do `r2s.py foto` ("mais largo que a garra", "posiêÂ§êÂµes reduzidas"); (3) prove no pior caso e na menor cena plausêÂ­vel; (4) escolha primeiro o modelo da visêÂ£o, depois o esforêÂ§o, e no plano use o padrêÂ£o (`medium`); (5) teste as duas ordens de passos; (6) fita mêÂ©trica vale mais que trocar de modelo. **Lata deitada (`--deitar`):** na bandeja de 18êâ22, as duas ordens de plano passam a aprovar no pior caso (19/20); na de 18êâ18, uma piora, e na de 15êâ15 a lata quase nêÂ£o cabe. Quem escolhe entre em pêÂ© e deitada deve ser a prova, cena por cena.
 
-**PrêÂ³ximos passos:** o braêÂ§o real escolhido (Hiwonder SO-ARM101) segue no projeto [robotica-so101](https://github.com/inematds/robotica-so101), com o plano em [docs/PLANO-SO101.md](docs/PLANO-SO101.md). Pendente aqui: mesa real medida com fita mêÂ©trica, prova no braêÂ§o fêÂ­sico, Claude Opus em esforêÂ§o alto, mais sementes nas linhas que oscilam e a prova escolher sozinha entre lata em pêÂ© e deitada.
+**PrêÂ³ximos passos:** o braêÂ§o real escolhido (Hiwonder SO-ARM101) segue no projeto [robotica-so101](https://github.com/linnoff88-dev/robotica-so101), com o plano em [docs/PLANO-SO101.md](docs/PLANO-SO101.md). Pendente aqui: mesa real medida com fita mêÂ©trica, prova no braêÂ§o fêÂ­sico, Claude Opus em esforêÂ§o alto, mais sementes nas linhas que oscilam e a prova escolher sozinha entre lata em pêÂ© e deitada.
 
 ## Instalar e rodar
 
 ```bash
-git clone https://github.com/inematds/robotica-real2sim && cd robotica-real2sim
+git clone https://github.com/linnoff88-dev/robotica-real2sim && cd robotica-real2sim
 ./instalar.sh                     # venv + MuJoCo + Panda do Menagerie + testes
 ./r2s.py filmar exemplos/mesa-teste/cena.json ep.mp4 --cameras geral,cima,pulso
 ./r2s.py provar exemplos/mesa-foto/cena.json resultados/mesa-foto/plano.json --sem-vagas
@@ -140,7 +140,7 @@ MIT para o cêÂ³digo deste repositêÂ³rio. O modelo do Franka Panda vem 
 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) (Apache-2.0) e êÂ© baixado pelo
 `instalar.sh`, nêÂ£o redistribuêÂ­do aqui. A foto de exemplo foi gerada por IA.
 
-Feito pelo [INEMA.CLUB](https://inema.club).
+Feito pelo [ARCKHÉ AI](https://ARCKHÉ AI).
 
 ---
 

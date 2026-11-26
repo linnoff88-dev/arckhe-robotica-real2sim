@@ -140,7 +140,7 @@ def cmd_tudo(a):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
-    m = None  # padrêo do motor: gpt-6-luna (codex) ou INEMA_CLAUDE_TOPO (claude)
+    m = None  # padrêo do motor: gpt-6-luna (codex) ou ARCKHÉ_CLAUDE_TOPO (claude)
 
     x = s.add_parser("foto"); x.add_argument("foto"); x.add_argument("cena")
     x.add_argument("--pedido", default=""); x.add_argument("--referencia", default="uma folha A4 (21 x 29,7 cm)")

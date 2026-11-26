@@ -1,13 +1,13 @@
 # robotica-real2sim
 
-[![robotica-real2sim](guia/assets/banner-en.jpg)](https://inematds.github.io/robotica-real2sim/guia/en/)
+[![robotica-real2sim](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **From a photo of a table to a simulation twin, to labeled training data, and proof of the plan
 before the real robot moves.** An open, local replica of the “Real2Sim” idea Google showed in the
 robotics segment of Gemini 4 Argon (13/10/2026), built with MuJoCo, the MuJoCo Menagerie Franka
 Panda arm, and Codex via subscription instead of Argon.
 
-[🇧🇷 Português](README.md) · 🇺🇸 English · [🇪🇸 Español](README.es.md) · [Illustrated guide](https://inematds.github.io/robotica-real2sim/guia/en/)
+[🇧🇷 Português](README.md) · 🇺🇸 English · [🇪🇸 Español](README.es.md) · [Illustrated guide](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 ## What it is
 
@@ -67,12 +67,12 @@ Files: [resultados/](resultados/) (summaries, plan, proofs, and the 100 episodes
 
 **Practical lessons:** (1) run vision 3 times, because large disagreement means a bad measurement; (2) read the `r2s.py foto` warnings ("wider than the gripper", "positions reduced"); (3) prove in the worst case and in the smallest plausible scene; (4) pick the vision model first, then the effort, and keep the default (`medium`) for the plan; (5) test both step orders; (6) a tape measure is worth more than switching models. **Lying can (`--deitar`):** in the 18×22 tray both plan orders now pass the worst case (19/20); in the 18×18 tray one gets worse, and in the 15×15 tray the can barely fits. The proof should choose upright vs. lying, scene by scene.
 
-**Next steps:** the chosen real arm (Hiwonder SO-ARM101) continues in the [robotica-so101](https://github.com/inematds/robotica-so101) project, with the plan in [docs/PLANO-SO101.md](docs/PLANO-SO101.md) (Portuguese). Pending here: a real table measured with a tape, the proof on the physical arm, Claude Opus at high effort, more seeds on the rows that swing, and the proof choosing upright or lying can by itself.
+**Next steps:** the chosen real arm (Hiwonder SO-ARM101) continues in the [robotica-so101](https://github.com/linnoff88-dev/robotica-so101) project, with the plan in [docs/PLANO-SO101.md](docs/PLANO-SO101.md) (Portuguese). Pending here: a real table measured with a tape, the proof on the physical arm, Claude Opus at high effort, more seeds on the rows that swing, and the proof choosing upright or lying can by itself.
 
 ## Install and run
 
 ```bash
-git clone https://github.com/inematds/robotica-real2sim && cd robotica-real2sim
+git clone https://github.com/linnoff88-dev/robotica-real2sim && cd robotica-real2sim
 ./instalar.sh                     # venv + MuJoCo + Menagerie Panda + tests
 ./r2s.py filmar exemplos/mesa-teste/cena.json ep.mp4 --cameras geral,cima,pulso
 ./r2s.py provar exemplos/mesa-foto/cena.json resultados/mesa-foto/plano.json --sem-vagas
@@ -89,7 +89,7 @@ The **photo → scene** and **planning** stages use the Codex CLI (`codex login`
 - **`cena2mjcf.py`** builds the MJCF with `MjSpec`: the Menagerie Panda, a table, lights, three cameras
   (general, overhead, wrist-mounted), and the objects. It rejects scenes outside the arm’s reach (0.25–0.80 m).
 - **`gerador.py`** is the closed-loop motion generator: every 20 ms it reads where the object is,
-  recalculates the target, and solves differential inverse kinematics (damped least squares, rest
+  recalculates the target, and solves differential inverse kARCKHÉtics (damped least squares, rest
   posture only in the null space, integrated command with anti-windup). Phases: approach, descend, close,
   lift, carry, lower, open, retreat. Success is checked by the physics (object inside the container).
 - **`episodios.py`** samples variations (position ±4 cm, rotation ±0.6 rad, mass ±30%) and records each
@@ -132,4 +132,4 @@ MIT for this repository’s code. The Franka Panda model comes from
 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) (Apache-2.0) and is downloaded by
 `instalar.sh`, not redistributed here. The example photo was AI-generated.
 
-Made by [INEMA.CLUB](https://inema.club).
+Made by [ARCKHÉ AI](https://ARCKHÉ AI).

@@ -3,7 +3,7 @@
 Mesma foto (`exemplos/mesa-foto/foto.jpg`), mesmo pedido, mesma prova na física. Motores:
 
 - **Codex** pela assinatura: `codex exec -i`, `gpt-6-luna`.
-- **Claude** pela assinatura: `claude -p`, `claude-opus-5-5` (`INEMA_CLAUDE_TOPO`).
+- **Claude** pela assinatura: `claude -p`, `claude-opus-5-5` (`ARCKHÉ_CLAUDE_TOPO`).
 - **Gemini Robotics-ER 2** pela Gemini API (`gemini-robotics-er-2-preview`), camada gratuita. Teste autorizado pelo dono.
 - **Gemini 4 Argon** pela **OpenRouter** (`google/gemini-4-argon`, `--motor openrouter`), teste autorizado pelo
   dono. Pela Gemini API direta nêo rodou: a chave estava na camada gratuita, onde o Argon tem cota zero

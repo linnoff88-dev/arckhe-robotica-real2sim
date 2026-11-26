@@ -60,7 +60,7 @@ Outro sinal: o GR00T N1.6, a nova geraçêo do modelo da NVIDIA (3 bilhões de p
 
 **Conferência.** O texto original citava avaliações publicadas do N1.6 em humanoides reais, com melhoria sobre a versêo anterior. Essa avaliaçêo no G1 real nêo foi localizada em 14/10/2026; o número público encontrado é de simulaçêo (58% em pegar uma maçê e pôr no prato, benchmark MuJoCo, variaçêo de ±15%). Fontes: [NVIDIA build, GR00T N1.6](https://build.nvidia.com/station/gr00t) · [NVIDIA, repositórios do fluxo GR00T + G1](https://docs.nvidia.com/learning/physical-ai/gr00t-e2e-workflow/latest/resources/repos.html).
 
-## 5. Onde entra o Real2Sim do INEMA?
+## 5. Onde entra o Real2Sim do ARCKHÉ?
 
 A oportunidade mais interessante é transformar o sistema numa ferramenta de treinamento para **ambientes específicos**.
 
@@ -85,7 +85,7 @@ Por isso os melhores resultados atuais combinam simulaçêo, dados reais, calibr
 
 O ganho para os humanoides é grande, principalmente na criaçêo de experiências de treinamento: geraçêo de dados virtuais centenas de vezes mais rápida, milhares de simulações em paralelo e melhorias mensuráveis em modelos de controle.
 
-A inovaçêo mais relevante para o INEMA nêo é competir com o Isaac Lab. É **automatizar a criaçêo do ambiente onde o humanoide vai aprender**: filmar uma fábrica, gerar o gêmeo digital, preparar tarefas, treinar o humanoide virtual, validar o comportamento e transferir o aprendizado ao equipamento físico.
+A inovaçêo mais relevante para o ARCKHÉ nêo é competir com o Isaac Lab. É **automatizar a criaçêo do ambiente onde o humanoide vai aprender**: filmar uma fábrica, gerar o gêmeo digital, preparar tarefas, treinar o humanoide virtual, validar o comportamento e transferir o aprendizado ao equipamento físico.
 
 Essa combinaçêo Real2Sim + Sim2Real pode reduzir bastante o esforço para adaptar humanoides a lugares novos.
 

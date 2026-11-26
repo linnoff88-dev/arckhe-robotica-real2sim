@@ -10,7 +10,7 @@ episódios com variaçêo e anotaçêo em 4 níveis → plano do Codex provado n
 - Números do README vêm de execuções reais em `resultados/`; ao mudar o gerador, rodar de novo
   `episodios` (-n 50) e `provar` (com e sem `--sem-vagas`), mais `ferramentas/matriz_prova.py` (erro de medida) e atualizar as tabelas (README PT/EN/ES e guia).
 - `vendor/` (Menagerie) e `.venv/` nêo entram no git. MP4 de produçêo fica em `~/projetos/output/`.
-- Commits: autor `inematds <inematds@gmail.com>`.
+- Commits: autor `linnoff88-dev <linnoff88-dev@gmail.com>`.
 
 ## Self-learning
 
