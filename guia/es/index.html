@@ -197,7 +197,7 @@
 <section id="argon"><div class="wrap">
   <span class="chip">Lo que mostró Google</span>
   <h2>Gemini 4 Argon en la robótica, en números</h2>
-  <p class="sub">Publicado el 13/10/2026. El post es una colección de ejemplos con video; fuentes completas en <a href="https://github.com/linnoff88-dev/robotica-real2sim/blob/main/docs/PESQUISA.md">docs/PESQUISA.md</a> (en portugués).</p>
+  <p class="sub">Publicado el 13/10/2026. El post es una colección de ejemplos con video; fuentes completas en <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim/blob/main/docs/PESQUISA.md">docs/PESQUISA.md</a> (en portugués).</p>
   <div class="aviso">Este repositorio <strong>no</strong> usa Argon. Replica el flujo con herramientas abiertas. Argon está en AI Studio (suscripción Ultra), en la Gemini API de pago (<code>gemini-4-argon</code>, US$ 2 / US$ 10 por millón de tokens en el precio de lanzamiento) y en Antigravity.</div>
   <div class="tw"><table class="t">
     <tr><th>Ejemplo</th><th>Qué ocurre</th><th>Número</th></tr>
@@ -279,7 +279,7 @@
 <section id="exemplos"><div class="wrap">
   <span class="chip">Resultados medidos</span>
   <h2>Lo que se ejecutó de verdad (14/10/2026)</h2>
-  <p class="sub">Archivos en <a href="https://github.com/linnoff88-dev/robotica-real2sim/tree/main/resultados">resultados/</a> (en portugués). La foto de ejemplo fue generada por IA.</p>
+  <p class="sub">Archivos en <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim/tree/main/resultados">resultados/</a> (en portugués). La foto de ejemplo fue generada por IA.</p>
   <div class="ex">
     <figure><img src="../assets/foto-mesa.jpg" alt="Foto de una mesa con cubo rojo, lata azul, pelota de tenis, bandeja y hoja A4" loading="lazy"><figcaption>La foto: cubo a la izquierda, lata, pelota, bandeja a la derecha y una hoja A4 de regla.</figcaption></figure>
     <figure><img src="../assets/gemeo-geral.jpg" alt="Gemelo de simulación con el brazo Panda y los mismos objetos" loading="lazy"><figcaption>El gemelo armado en ~9 s por Codex: mismas posiciones, tamaños estimados en centímetros.</figcaption></figure>
@@ -300,7 +300,7 @@
 <section id="modelos"><div class="wrap">
   <span class="chip">Prueba de modelos</span>
   <h2>Misma foto, cuatro modelos</h2>
-  <p class="sub">Codex, Claude, Gemini Robotics-ER 2 y Gemini 4 Argon armaron la escena con la misma foto y escribieron el plan para el mismo pedido. La física decidió. Datos completos en <a href="https://github.com/linnoff88-dev/robotica-real2sim/blob/main/docs/CODEX-VS-CLAUDE.md">docs/CODEX-VS-CLAUDE.md</a> (en portugués).</p>
+  <p class="sub">Codex, Claude, Gemini Robotics-ER 2 y Gemini 4 Argon armaron la escena con la misma foto y escribieron el plan para el mismo pedido. La física decidió. Datos completos en <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim/blob/main/docs/CODEX-VS-CLAUDE.md">docs/CODEX-VS-CLAUDE.md</a> (en portugués).</p>
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"><img src="../assets/tabela-motores-es.jpg" alt="Tabla: distancia medida, tiempo, tokens, costo y prueba de cada modelo" loading="lazy" style="width:100%;display:block"></figure>
   <div class="tw"><table class="t">
     <tr><th>Modelo</th><th>Acceso</th><th>Foto → escena: entrada / salida</th><th>Plan: entrada / salida</th><th>Costo</th><th>Cubo–bandeja</th><th>Prueba sin / con espacios</th></tr>
@@ -312,7 +312,7 @@
 <section id="erro-medida"><div class="wrap">
   <span class="chip">Error de medida</span>
   <h2>Misma foto, ocho pruebas cruzadas</h2>
-  <p class="sub">La prueba sorteaba posición, giro y masa, nunca el tamaño. Si la visión se equivoca en la medida, la simulación aprueba el error. Ahora <code>--var-tamanho 0.15</code> y <code>--pior-caso</code> corren la física con la bandeja hasta 15% más chica y menos profunda, y cada orden de plan corrió en la escena de cada modelo. Informe completo (en portugués) en <a href="https://github.com/linnoff88-dev/robotica-real2sim/blob/main/docs/ERRO-DE-MEDIDA.md">docs/ERRO-DE-MEDIDA.md</a>.</p>
+  <p class="sub">La prueba sorteaba posición, giro y masa, nunca el tamaño. Si la visión se equivoca en la medida, la simulación aprueba el error. Ahora <code>--var-tamanho 0.15</code> y <code>--pior-caso</code> corren la física con la bandeja hasta 15% más chica y menos profunda, y cada orden de plan corrió en la escena de cada modelo. Informe completo (en portugués) en <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim/blob/main/docs/ERRO-DE-MEDIDA.md">docs/ERRO-DE-MEDIDA.md</a>.</p>
   <div class="tw"><table class="t">
     <tr><th>Escena (bandeja)</th><th>Plan</th><th>Medida</th><th>Tamaño ±15%</th><th>Peor caso</th></tr>
     <tr><td>Codex (27×22×6)</td><td>lata→bola</td><td>19/20</td><td>20/20</td><td>19/20</td></tr>
@@ -367,7 +367,7 @@
 <section id="real"><div class="wrap">
   <span class="chip">Próximo paso</span>
   <h2>Del gemelo al brazo real: SO-101</h2>
-  <p class="sub">El brazo elegido es el kit Hiwonder SO-ARM101 (LeRobot): brazo líder y seguidor, 2 cámaras, <strong>200 g de carga y 40 cm de alcance</strong>. El Panda de la simulación alcanza el doble y carga 15 veces más, así que el primer paso es cambiar el gemelo. Ese trabajo sigue en un proyecto propio, <a href="https://github.com/linnoff88-dev/robotica-so101">robotica-so101</a>, para no tocar este. Plan completo (en portugués) en <a href="https://github.com/linnoff88-dev/robotica-real2sim/blob/main/docs/PLANO-SO101.md">docs/PLANO-SO101.md</a>.</p>
+  <p class="sub">El brazo elegido es el kit Hiwonder SO-ARM101 (LeRobot): brazo líder y seguidor, 2 cámaras, <strong>200 g de carga y 40 cm de alcance</strong>. El Panda de la simulación alcanza el doble y carga 15 veces más, así que el primer paso es cambiar el gemelo. Ese trabajo sigue en un proyecto propio, <a href="https://github.com/linnoff88-dev/robotica-so101">robotica-so101</a>, para no tocar este. Plan completo (en portugués) en <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim/blob/main/docs/PLANO-SO101.md">docs/PLANO-SO101.md</a>.</p>
   <div style="margin-top:22px"><div class="phase"><div class="tag">Fase 0</div><div class="d"><strong>Gemelo del SO-101</strong><span>modelo oficial de MuJoCo en lugar del Panda; objetos de hasta 150 g</span></div></div><div class="phase"><div class="tag">Fase 1</div><div class="d"><strong>Mesa medida con cinta</strong><span>error real de cada modelo de visión; sin encender motores</span></div></div><div class="phase"><div class="tag">Fase 2</div><div class="d"><strong>Encender y calibrar</strong><span>líder en 5 V, seguidor en 12 V (cambiarlas quema los servos); confirmar el driver de los servos HX</span></div></div><div class="phase"><div class="tag">Fase 3</div><div class="d"><strong>Gemelo × brazo</strong><span>mismas 10 posturas; error de la punta menor a 1 cm</span></div></div><div class="phase"><div class="tag">Fase 4</div><div class="d"><strong>La cámara da la posición</strong><span>marcadores ArUco en lugar de la posición perfecta del simulador</span></div></div><div class="phase"><div class="tag">Fase 5</div><div class="d"><strong>Primera prueba física</strong><span>solo va al brazo lo que pasa el peor caso; 20 intentos reales</span></div></div><div class="phase"><div class="tag">Fase 6</div><div class="d"><strong>Entrenamiento con LeRobot</strong><span>50 episodios reales + 50 simulados; ¿el gemelo ayuda?</span></div></div></div>
   <h3 style="margin-top:34px">Más allá de la pelota</h3>
   <ul style="color:var(--mut)"><li><strong>Estudio de viabilidad por foto:</strong> probar la tarea de una empresa antes de comprar un brazo industrial.</li><li><strong>Clasificación por color o tipo:</strong> tornillos, semillas, piezas livianas en recipientes.</li><li><strong>Armar kits pequeños:</strong> 3–5 ítems livianos en una cajita.</li><li><strong>Mostrar la pieza a la cámara:</strong> inspección y fotos de catálogo.</li><li><strong>Probar una app o un aparato:</strong> apretar botones y tocar pantallas mil veces.</li><li><strong>Clase de robótica con IA:</strong> el ciclo completo en una mesa.</li></ul>
@@ -377,7 +377,7 @@
 <section id="perguntas"><div class="wrap">
   <span class="chip">Las preguntas que esto plantea</span>
   <h2>Ocho cuestiones, ampliadas</h2>
-  <p class="sub">Versión completa, con fuentes y lo que medimos, en <a href="https://github.com/linnoff88-dev/robotica-real2sim/blob/main/docs/QUESTOES.md">docs/QUESTOES.md</a> (en portugués).</p>
+  <p class="sub">Versión completa, con fuentes y lo que medimos, en <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim/blob/main/docs/QUESTOES.md">docs/QUESTOES.md</a> (en portugués).</p>
   <div class="grid g2">
     <div class="q"><h3>1. ¿Dónde se detiene el ciclo que se mejora a sí mismo?</h3><p>Jack Clark (Anthropic) veía un 60% de probabilidad de automejora recursiva hasta 2028; un agregador dice que la adelantó a 2027, sin fuente original. Lo que muestra Google es mejora de la <em>tarea</em>, no de los pesos. La pregunta útil: ¿quién aprueba la siguiente vuelta?</p></div>
     <div class="q"><h3>2. ¿Vigilancia al alcance de cualquiera?</h3><p>Un dron de US$ 129 y código escrito por IA ya siguen a una persona mejor que el código humano de referencia. La propia Andon Labs dice que el público debe decidir los límites.</p></div>
@@ -393,7 +393,7 @@
 <section id="humanoides"><div class="wrap">
   <span class="chip">Humanoides</span>
   <h2>¿Real2Sim acelera el entrenamiento de humanoides?</h2>
-  <p class="sub">Sí, y las mejoras ya son relevantes. En la simulación, varias copias del humanoide entrenan en paralelo, sin desgastar el equipo. Texto completo, con fuentes y verificación, en <a href="https://github.com/linnoff88-dev/robotica-real2sim/blob/main/docs/HUMANOIDES.md">docs.HUMANOIDES.md</a>.</p>
+  <p class="sub">Sí, y las mejoras ya son relevantes. En la simulación, varias copias del humanoide entrenan en paralelo, sin desgastar el equipo. Texto completo, con fuentes y verificación, en <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim/blob/main/docs/HUMANOIDES.md">docs.HUMANOIDES.md</a>.</p>
   <div class="grid g4">
     <div class="q"><div class="big">+40%</div><h3>Rendimiento de GR00T N1</h3><p>Con datos sintéticos + reales, frente a solo datos reales.</p></div>
     <div class="q"><div class="big">780 mil</div><h3>Trayectorias generadas</h3><p>Movimientos artificiales creados en 11 horas.</p></div>
@@ -434,7 +434,7 @@
 <section id="aprender"><div class="wrap">
   <span class="chip">En la práctica</span>
   <h2>Cómo recibe instrucciones y aprende el robot</h2>
-  <p class="sub">La foto recrea el lugar; quien enseña es la simulación, con miles de variaciones de la misma tarea. Texto completo, con el paso a paso del SO-101, en <a href="https://github.com/linnoff88-dev/robotica-real2sim/blob/main/docs/APRENDER.md">docs/APRENDER.md</a>.</p>
+  <p class="sub">La foto recrea el lugar; quien enseña es la simulación, con miles de variaciones de la misma tarea. Texto completo, con el paso a paso del SO-101, en <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim/blob/main/docs/APRENDER.md">docs/APRENDER.md</a>.</p>
 
   <h3>Qué se introduce</h3>
   <div class="tw"><table class="t">
