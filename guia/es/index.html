@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>robotica-real2sim — de la foto de la mesa al robot probado en simulación</title>
 <meta name="description" content="Réplica abierta del Real2Sim de la robótica de Gemini 4 Argon: la foto de la mesa se convierte en un gemelo MuJoCo, genera datos de entrenamiento etiquetados y prueba el plan antes del robot real. Con investigación y las preguntas que esto plantea.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-robotica-real2sim/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-robotica-real2sim/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-robotica-real2sim/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(250,204,21,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   nav .links a.sec,nav .brand{white-space:nowrap}
   nav .links{gap:13px;font-size:.86rem}
@@ -86,7 +87,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -137,7 +138,7 @@
     <a class="sec" href="#perguntas">Preguntas</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/robotica-real2sim" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -150,10 +151,10 @@
       <p class="lead">Una foto se convierte en un gemelo de simulación, el gemelo genera datos de entrenamiento etiquetados y el plan solo pasa al robot real después de superar la física.</p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/robotica-real2sim" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="De la foto al robot: brazo robótico sobre la mesa y el gemelo de simulación al lado"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="De la foto al robot: brazo robótico sobre la mesa y el gemelo de simulación al lado"></figure>
   </div>
 </header>
 
@@ -166,7 +167,7 @@
   <span class="chip">Qué es</span>
   <h2>Tres piezas que cambian cómo se entrena un robot</h2>
   <p class="sub">El cuello de botella de la robótica siempre fueron los datos: personas con lentes de VR guiando el brazo durante horas. Aquí el dato sale de la simulación, y la simulación sale de una foto.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Seis etapas: foto de la mesa, gemelo MuJoCo, lazo cerrado, 100 episodios, prueba en la física, preguntas abiertas" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Seis etapas: foto de la mesa, gemelo MuJoCo, lazo cerrado, 100 episodios, prueba en la física, preguntas abiertas" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>📷 Foto → gemelo</h3><p>Un modelo de visión lee la foto, mide los objetos usando una hoja A4 como regla y arma la escena en MuJoCo con el brazo Franka Panda.</p></div>
     <div class="card"><h3>🔁 Datos que se etiquetan solos</h3><p>Un generador de movimiento en lazo cerrado toma y suelta cada objeto con variaciones; cada intento sale con anotación en 4 niveles y sello de calidad.</p></div>
@@ -232,7 +233,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Instalar</h3>
     <p>Crea el <code>.venv</code>, instala MuJoCo, descarga el Franka Panda y ejecuta las 8 pruebas (~11 s).</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/robotica-real2sim</span> && <span class="k">cd</span> robotica-real2sim
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-robotica-real2sim</span> && <span class="k">cd</span> robotica-real2sim
 <span class="k">./instalar.sh</span>   <span class="c"># termina en "TUDO OK"</span></pre>
   </div></div>
 
@@ -507,7 +508,7 @@ fin    éxito = sí</pre>
   <div class="wrap">
     <div class="pill">MuJoCo 3.15</div><div class="pill">Franka Panda · Menagerie</div><div class="pill">Python</div><div class="pill">Codex CLI</div>
     <p style="margin-top:18px">robotica-real2sim · réplica abierta y didáctica, MIT ·
-      <a href="https://github.com/linnoff88-dev/robotica-real2sim">linnoff88-dev/robotica-real2sim</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-robotica-real2sim">linnoff88-dev/robotica-real2sim</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

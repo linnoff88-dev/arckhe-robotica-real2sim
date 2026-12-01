@@ -57,14 +57,14 @@ def html(lang):
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-body{{margin:0;width:1920px;height:1080px;background:#0c0c10;color:#e9e9ee;font:30px/1.3 Inter,sans-serif;
+body{{margin:0;width:1920px;height:1080px;background:#0a0a14;color:#e8e6e0;font:30px/1.3 Inter,sans-serif;
  display:flex;flex-direction:column;padding:70px 90px;box-sizing:border-box}}
-h1{{font:800 66px Sora;margin:0}} h1 b{{color:#FACC15}} .sub{{color:#9a9aa6;font-size:28px;margin:10px 0 40px}}
-table{{border-collapse:collapse;width:100%}} th{{font:600 22px Sora;color:#9a9aa6;text-align:left;padding:0 18px 16px;
+h1{{font:800 66px Sora;margin:0}} h1 b{{color:#FACC15}} .sub{{color:#9a97a8;font-size:28px;margin:10px 0 40px}}
+table{{border-collapse:collapse;width:100%}} th{{font:600 22px Sora;color:#9a97a8;text-align:left;padding:0 18px 16px;
  text-transform:uppercase;letter-spacing:.04em;vertical-align:bottom}} th small{{text-transform:none;letter-spacing:0;font-size:19px}}
-td{{padding:22px 18px;border-top:1px solid #272730;vertical-align:middle}} td small{{color:#9a9aa6;font-size:20px}}
+td{{padding:22px 18px;border-top:1px solid #26263a;vertical-align:middle}} td small{{color:#9a97a8;font-size:20px}}
 td.m{{font:600 32px Sora}} .ok{{color:#4ade80}} .bad{{color:#f87171}} .warn{{color:#FACC15}}
-.nota{{margin-top:auto;color:#9a9aa6;font-size:22px}}
+.nota{{margin-top:auto;color:#9a97a8;font-size:22px}}
 </style></head><body><h1>{t['titulo'].replace('quatro', '<b>quatro</b>').replace('four', '<b>four</b>').replace('cuatro', '<b>cuatro</b>')}</h1>
 <div class="sub">{t['sub']}</div><table><tr>{''.join(f'<th>{c}</th>' for c in t['cols'])}</tr>{''.join(linhas)}</table>
 <div class="nota">{t['nota']}</div></body></html>"""

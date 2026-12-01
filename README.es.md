@@ -1,10 +1,10 @@
 # robotica-real2sim
 
-[![robotica-real2sim](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![robotica-real2sim](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-robotica-real2sim/guia/es/)
 
 **De una foto de la mesa a un gemelo de simulación, a datos de entrenamiento etiquetados y a la prueba del plan antes de que el robot real se mueva.** Réplica abierta y local de la idea «Real2Sim» que Google mostró en la sección de robótica de Gemini 4 Argon (13/10/2026), hecha con MuJoCo, el brazo Franka Panda de MuJoCo Menagerie y Codex con la suscripción en lugar de Argon.
 
-[🇧🇷 Português](README.md) · [🇺🇸 English](README.en.md) · 🇪🇸 Español · [Guía ilustrada](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[🇧🇷 Português](README.md) · [🇺🇸 English](README.en.md) · 🇪🇸 Español · [Guía ilustrada](https://linnoff88-dev.github.io/arckhe-robotica-real2sim/guia/es/)
 
 ## Qué es
 
@@ -69,7 +69,7 @@ Archivos: [resultados/](resultados/) (resúmenes, plan, pruebas y los 100 episod
 ## Instalar y ejecutar
 
 ```bash
-git clone https://github.com/linnoff88-dev/robotica-real2sim && cd robotica-real2sim
+git clone https://github.com/linnoff88-dev/arckhe-robotica-real2sim && cd robotica-real2sim
 ./instalar.sh                     # venv + MuJoCo + Panda de Menagerie + pruebas
 ./r2s.py filmar exemplos/mesa-teste/cena.json ep.mp4 --cameras geral,cima,pulso
 ./r2s.py provar exemplos/mesa-foto/cena.json resultados/mesa-foto/plano.json --sem-vagas
