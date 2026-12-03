@@ -132,4 +132,4 @@ MIT for this repository’s code. The Franka Panda model comes from
 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) (Apache-2.0) and is downloaded by
 `instalar.sh`, not redistributed here. The example photo was AI-generated.
 
-Made by [ARCKHÉ AI](https://ARCKHÉ AI).
+Made by [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/).
