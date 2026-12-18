@@ -134,4 +134,4 @@ MIT para o código deste repositório. O modelo do Franka Panda vem do
 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) (Apache-2.0) e é baixado pelo
 `instalar.sh`, não redistribuído aqui. A foto de exemplo foi gerada por IA.
 
-Feito pelo [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-robotica-real2sim/).
+Feito pelo [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-robotica-real2sim/guia/).
